@@ -20,7 +20,7 @@ b.n{font-family:var(--num);font-weight:700}
 #stage{position:absolute;inset:0;touch-action:none;background:#9cc9dc}
 #stage canvas{display:block;width:100%;height:100%}
 .menu #stage{left:46%}
-@media(max-width:760px){.menu #stage{left:0;bottom:auto;height:30%}}
+@media(max-width:760px) and (min-height:561px){.menu #stage{left:0;bottom:auto;height:30%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -63,7 +63,7 @@ b.n{font-family:var(--num);font-weight:700}
 img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
 #who b,#duel b{line-height:1.2;align-self:end}#who small,#duel small{font-size:13px;line-height:1.2;align-self:start;font-weight:500}
 #card .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-@media(max-width:760px){
+@media(max-width:760px) and (min-height:561px){
  #menu{inset:30% 0 0 0;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;padding:12px 16px 8px}
  #menu h1{font-size:32px}#menu header p{display:none}
  #menu footer{width:52%}
@@ -168,6 +168,39 @@ input[type=range]:focus-visible{outline:3px solid var(--sun);border-radius:8px}
 #bag td{padding:0 6px;height:34px;border-top:1px solid #d5e4e9}#bag th:first-child,#bag td:first-child{text-align:left}#bag td:first-child{font:700 15px "Noto Sans TC",sans-serif}
 #bag tr[data-k]{cursor:pointer}#bag tr[data-k]:hover{background:var(--soft)}#bag tr.on{background:var(--ink);color:#fff}#bag tr.no{opacity:.35;pointer-events:none}#bag tr:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 </style>
+<style>
+/* 手機直拿 */
+@media(max-width:520px){
+ #info{left:10px;top:10px;padding:8px 11px;grid-template-columns:auto 1fr;gap:1px 12px;max-width:calc(100% - 124px)}#side{right:10px;top:10px}
+ #info strong{grid-column:1/-1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#info span{font-size:13px;white-space:nowrap}#iVs{grid-column:1/-1}
+ #exit,#view,#mute,#redo{padding:0 10px;font-size:14px}
+ #exit,body.vs #exit{left:10px;top:74px}#view,body.vs #view{left:64px;top:74px}#mute,body.vs #mute{left:132px;top:74px}#redo,body.vs #redo{left:10px;top:124px}
+ body.vs #exit,body.vs #view,body.vs #mute{top:112px}body.vs #redo{top:162px}
+}
+/* 手機橫拿 */
+@media(max-height:560px){
+ #menu{inset:0 58% 0 0;padding:12px 16px 8px}#menu h1{font-size:28px}#menu header p,#menu footer{display:none}
+ #map .pin .disc{r:19px}#map .pin text.no{font-size:24px;transform:translateY(3px)}#map .pin text.nm{display:none}
+ .menu #stage{left:42%}
+ #card{left:calc(42% + 10px);right:10px;bottom:10px;padding:10px 14px 0;gap:7px;max-height:calc(100% - 20px)}
+ #card h2{font-size:20px}#card p{display:none}#card .meta b{font-size:18px}
+ #who button,#duel button{grid-template-columns:36px minmax(0,1fr);padding:2px 8px;column-gap:8px}#who span,#duel span{width:36px;height:36px}
+ #who img.pm,#duel img.pm{width:132px;left:-36px;top:-14px}#who img.pf,#duel img.pf{width:66px;left:-16px;top:-2px}
+ #sky{gap:10px}
+ #card .btns{position:sticky;bottom:0;background:#fff;padding-bottom:10px;gap:6px}#card .btns button{padding:0 9px;font-size:14px;flex:1 1 auto;white-space:nowrap;min-height:40px}
+ #info{left:10px;top:10px;padding:7px 11px;grid-template-columns:auto 1fr;gap:0 12px}#info strong{grid-column:1/-1;font-size:15px;white-space:nowrap}#iVs{grid-column:1/-1}
+ #exit,body.vs #exit{left:10px;top:70px}#view,body.vs #view{left:68px;top:70px}#mute,body.vs #mute{left:142px;top:70px}#redo,body.vs #redo{left:10px;top:120px}
+ #exit,#view,#mute,#redo{padding:0 10px;font-size:14px}
+ body.vs #exit,body.vs #view,body.vs #mute{top:112px}body.vs #redo{top:160px}
+ #side{right:10px;top:10px;gap:4px;padding:6px}#side canvas{width:auto!important;height:auto!important;max-width:92px;max-height:calc(100vh - 250px)}
+ #deck{width:calc(100% - 20px);max-width:900px;bottom:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px 16px;align-items:center}
+ #stat{grid-area:1/1}#meter{grid-area:2/1;height:34px}#mTick{grid-area:3/1;margin-top:0}#setup{grid-area:1/2}#row{grid-area:2/2/4/3}
+ #stat{font-size:13px}#stat b{font-size:16px}#setup label{font-size:13px}#clubs{grid-template-columns:38px minmax(0,1fr) 38px}#clubs strong{font-size:15px}#clubs #kPick{font-size:13px;line-height:1.1;padding:0 2px}
+ #spin{width:50px;height:50px}#row{grid-template-columns:minmax(0,1.25fr) minmax(84px,1fr) 50px;gap:8px}
+ #msg{top:24%;font-size:28px}#msg small{font-size:15px}
+}
+</style>
+
 <section id="hud" hidden>
  <div class="box" id="info"><strong id="iName"></strong><span id="iHole"></span><span id="iScore"></span><span id="iVs" hidden></span></div>
  <button id="exit">離開</button><button id="view">看落點</button><button id="mute"></button><button id="redo" hidden>重打這桿</button>
@@ -676,7 +709,7 @@ function bag(o){$('bag').hidden=!o;if(!o)return;$('pose').hidden=true;$('bag').i
  $('bagX').onclick=()=>bag(0);const go=e=>{const t=e.target.closest('tr[data-k]');if(!t)return;G.k=+t.dataset.k;bag(0);place();hud()};$('bag').onclick=go;$('bag').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();e.stopPropagation();if(e.target.id=='bagX')bag(0);else go(e)}if(e.key=='Escape')bag(0)}}
 function hud(){stance();$('redo').hidden=!G.last;document.body.classList.toggle('cpu',cpu());$('iVs').hidden=!V;if(V){$('iVs').innerHTML=[0,1].map(i=>{const t=nm(i)+' '+(G.tour?E0(vTot(i))+'，':'')+(V.p[i].in?'本洞 '+V.p[i].sc[C.id]+' 桿':'已打 '+(i==V.t?G.n:V.p[i].n)+' 桿');return i==V.t?`<b>${t}</b>`:t}).join('<br>')};const d=dPin(),dy=dyPin(),c=CL[G.k],lf=lieF(G.k);$('iScore').textContent=V?`${nm(V.t)} 第 ${G.n+1} 桿`:`第 ${G.n+1} 桿${G.tour?'，總成績 '+rel(G.sc.reduce((a,s,i)=>a+(s?s-H[i].par:0),0)):''}`;
  $('stat').innerHTML=(G.lie=='green'?`<span>距洞 <b>${d.toFixed(1)}</b> 公尺${okOn()?'，進紅圈就 OK':''}</span><span>${Math.abs(dy)<.03?'大致水平':(dy>0?'上坡 ':'下坡 ')+Math.abs(dy*100).toFixed(0)+' 公分'}</span><span>${(q=>q>.35?'順草，較快':q<-.35?'逆草，較慢':'側草')(grainLine())}</span>`:`<span>距旗 <b>${yd(d)}</b> 碼</span><span>${Math.abs(dy)<1?'高度相當':'果嶺'+(dy>0?'高 ':'低 ')+Math.abs(dy).toFixed(0)+' 公尺'}</span>`)+`<span>球位 ${S[G.lie]}${G.k!=PUT&&lf<1?'，距離剩 '+Math.round(lf*100)+'%':maxP()>1?'，<b style="font-size:15px;color:var(--red)">180% 力道才有原距離</b>':''}</span>`;const mp=maxP();$('mTick').innerHTML=(mp>1?[50,100,140,180]:[25,50,75,100]).map(v=>`<span style="left:${mPos(v/100/mp)*100}%"${v>100||mp>1&&v==100?' class="hot"':''}>${v}%</span>`).join('');
- $('kName').textContent=innerWidth<=520?({'19°':'3H 19°','22°':'4H 22°',P:'推桿'}[c.id]||c.id):c.n;const ef=G.k==PUT?1:shape(1).x/(c.c*lf);$('kDist').textContent=G.k==PUT?`${G.rg} 公尺內`:`${yd(c.c*lf*ef)} 碼${innerWidth<=520?'\n':'，'}${(shape(1).an*180/PI).toFixed(1)} 度`;
+ $('kName').textContent=(innerWidth<=520||innerHeight<=560&&innerWidth<760)?({'19°':'3H 19°','22°':'4H 22°',P:'推桿'}[c.id]||c.id):c.n;const ef=G.k==PUT?1:shape(1).x/(c.c*lf);$('kDist').textContent=G.k==PUT?`${G.rg} 公尺內`:`${yd(c.c*lf*ef)} 碼${(innerWidth<=520||innerHeight<=560&&innerWidth<760)?'\n':'，'}${(shape(1).an*180/PI).toFixed(1)} 度`;
  const gl=G.lie=='green'?grainLine():0,need=G.k==PUT?d*(1-GRN*gl)/G.rg:(d+dy*.9)*.97/(c.c*lf*ef);$('mFlag').hidden=need>1;$('mFlag').style.left=mPos(clamp(need,0,1))*100+'%';
  const z=store.easy?.06:.05;$('mZone').style.left=(IMP-z)*100+'%';$('mZone').style.width=z*200+'%';$('dot').style.left=50+G.sx*36+'%';$('dot').style.top=50-G.sy*36+'%';$('spin').style.visibility=G.k==PUT?'hidden':'';meter()}
 function meter(){$('mCur').style.left=G.cur*100+'%';$('mPow').style.width=G.pw?(mPos(G.pw)-IMP)*100+'%':'0';$('swing').textContent=cpu()?'電腦打球中':G.st=='back'?'定力道 '+Math.round(clamp((G.cur-IMP)/(1-IMP-.01),0,1)*maxP()*100)+'%':G.st=='down'?'擊球！':G.k==PUT?'推桿':'揮桿'}
@@ -750,7 +783,7 @@ function advance(dt){if(!C)return;time+=dt;U.t.value=reduce?0:time;breeze(dt);G.
    else if(b.t<.75&&G.st=='fly'){tl.set(x,y,z);tl.lerp(new T.Vector3(G.x+Math.sin(G.fa)*60,y,G.z-Math.cos(G.fa)*60),.4);sp=5}
    else{const s=Math.sin(G.fa),c=-Math.cos(G.fa),near=sm(60,0,dPin2(x,z))*.35,bk=mix(17,10,near);tp.set(x-s*bk,0,z-c*bk);tp.y=Math.max(y+mix(4.5,4,near),hAt(tp.x,tp.z)+2.2,wLev(tp.x,tp.z)+2);tl.set(x+s*6,y-.6,z+c*6);sp=3.2}}}
  const k=1-Math.exp(-sp*dt);cp.lerp(tp,k);cl.lerp(tl,1-Math.exp(-(sp+1)*dt));const mn=hAt(cp.x,cp.z)+.7;if(cp.y<mn)cp.y=mn;cam.position.copy(cp);cam.lookAt(cl);skyM.position.copy(cp);
- {const st=$('stage'),w=st.clientWidth,h=st.clientHeight,want=G.st=='menu'?(innerWidth>760?.13:0):$('deck').hidden?0:($('deck').offsetHeight+10)/h*.92;vs+=(want-vs)*(1-Math.exp(-5*dt));cam.setViewOffset(w,h,0,vs*h,w,h)}
+ {const st=$('stage'),w=st.clientWidth,h=st.clientHeight,want=G.st=='menu'?(innerWidth>760&&innerHeight>560?.13:0):$('deck').hidden?0:($('deck').offsetHeight+10)/h*.92;vs+=(want-vs)*(1-Math.exp(-5*dt));cam.setViewOffset(w,h,0,vs*h,w,h)}
  if(G.st!='menu')drawBall();
  // 旗幟
  {const p=C.cloth.geometry.attributes.position,s=.5+C.wv*.18,ga=.05+gust*.07;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*7-time*s*7)*ga*x*1.4)}p.needsUpdate=true;const d=cam.position.distanceTo(C.flag.position),f=clamp(d/60,1,3.2);C.pole.scale.set(f,Math.min(f,1.9),f);C.pole.position.y=1.15*Math.min(f,1.9);C.cloth.scale.setScalar(Math.min(f,1.9)*1.1);C.cloth.position.y=2.02*Math.min(f,1.9)}
