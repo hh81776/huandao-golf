@@ -31,7 +31,7 @@ b.n{font-family:var(--num);font-weight:700}
 #menu{position:absolute;inset:0 54% 0 0;background:var(--sea);color:#fff;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:clamp(16px,3vh,32px) clamp(16px,2.6vw,40px) 16px;gap:8px}
 #menu h1{margin:0;font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.05}
 #menu header p{margin:6px 0 0;color:var(--soft)}
-#nine{display:grid;grid-template-columns:1fr 1fr;background:#ffffff24;border-radius:10px;padding:3px;max-width:320px}#nine button{background:none;color:#fff}#nine button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#nine{display:grid;grid-template-columns:1fr 1fr 1.25fr;background:#ffffff24;border-radius:10px;padding:3px;max-width:380px}#nine button{padding:0 6px;white-space:nowrap;background:none;color:#fff}#nine button[aria-pressed=true]{background:#fff;color:var(--ink)}
 #map .pin.off{display:none}
 #map{width:100%;height:100%;display:block;overflow:visible}
 #map .isle{fill:#8cc58a;stroke:#d8efc9;stroke-width:2.5;stroke-linejoin:round}
@@ -67,7 +67,7 @@ img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
  #menu{inset:30% 0 0 0;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;padding:12px 16px 8px}
  #menu h1{font-size:32px}#menu header p{display:none}
  #menu footer{width:52%}
- #nine{width:50%}#nine button{padding:0;font-size:14px}
+ #nine{width:51%}#nine button{padding:0;font-size:13px}#nine .x{display:none}
  #map{width:54%}#map .pin .disc{r:20px}#map .pin text.no{font-size:26px;transform:translateY(4px)}#map .pin text.nm{display:none}#map .pin circle:not(.disc){r:6px}
  #card{left:55%;right:10px;top:calc(30% + 14px);bottom:auto;background:none;color:#fff;padding:0;gap:9px;max-height:68%;overflow:auto}
  #who{gap:6px}#who button,#duel button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:5px 2px;row-gap:1px}#who span,#duel span{grid-row:auto;width:44px;height:44px}
@@ -76,10 +76,10 @@ img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
 }
 </style>
 <section id="menu">
- <header><h1>環島十八洞</h1><p>台灣球場各取一個最難忘的性格，打成十八洞。</p></header>
- <div id="nine" role="group" aria-label="選擇九洞"><button id="n0">前九洞</button><button id="n1">後九洞</button></div>
+ <header><h1>環島十八洞</h1><p>台灣球場各取一個最難忘的性格，打成十八洞，再加精選九洞。</p></header>
+ <div id="nine" role="group" aria-label="選擇九洞"><button id="n0">前九<span class="x">洞</span></button><button id="n1">後九<span class="x">洞</span></button><button id="n2">精選<span class="x">九洞</span></button></div>
  <svg id="map" viewBox="0 0 440 560" role="group" aria-label="台灣球場地圖"></svg>
- <footer>球場特色參考交通部觀光署介紹，台北球場參考官網球道攻略與 ShotNavi 碼數。地形為遊戲設計，非實測，與各球場無合作關係。</footer>
+ <footer>球場特色參考交通部觀光署介紹，台北、東華、大崗山參考官網球道攻略，棕梠湖參考 Kimigolf，部分碼數參考 ShotNavi 與 GolfPass。地形為遊戲設計，非實測，與各球場無合作關係。</footer>
 </section>
 <section id="card" aria-live="polite">
  <h2 id="cName"></h2><div class="meta" id="cMeta"></div><p id="cDesc"></p>
@@ -255,18 +255,18 @@ const H=[
 {n:'八里國際高爾夫球場',nk:'八里國際',at:'新北八里',ll:[121.36,25.125],lb:[70,40,'l'],par:4,L:366,path:[[0,0],[180,8],[366,-8]],prof:[9,6,5,6],w:18,sL:4,sR:-3,amp:2,
  wind:[245,9],tree:'broad',dens:.07,links:1,coast:['R',62,-4],sky:'bright',mt:'none',g:{r:15,k:'wave',a:.012,b:.012},bk:[[190,-22,5,1],[205,24,5,1],[330,-15,5,1],[345,17,5,1],[300,6,4,1]],
  d:'Gary Player 設計，朝海傾斜、林木稀少，有歐洲濱海球場的味道。海風一來，難度倍增。',tip:'側逆風很強，多拿一號桿，把球打低。'},
-{n:'美麗華高爾夫鄉村俱樂部',nk:'美麗華',at:'新北林口',ll:[121.335,25.095],lb:[70,86,'l'],par:5,L:484,path:[[0,0],[190,0],[330,34],[484,8]],prof:[12,7,6,4,7],w:18,sL:5,sR:6,amp:2.2,
- wind:[160,3.5],tree:'broad',dens:.45,sky:'day',mt:'hills',g:{r:16,k:'tier',a:.018,b:0},bk:[[205,-24,9,1.7],[228,21,8,1.5],[250,-22,6,1],[262,24,6,1.2],[330,-23,8,1.6],[352,22,7,1.4],[400,-20,8,1.2],[418,-3,6,1],[446,18,8,1.3],[462,-19,8,1.5],[480,20,6,1.4],[500,-10,6,1],[190,24,5,1]],pond:[[395,44,24,1.8],[150,-46,20,1.5]],
- d:'Jack Nicklaus 設計，全場 12 個水池、110 個美式大沙坑，果嶺層次分明。',tip:'五桿洞，沙坑全在你想落的地方。分三桿規劃最安全。'},
+{n:'美麗華高爾夫鄉村俱樂部',nk:'美麗華',at:'新北林口',ll:[121.335,25.095],lb:[70,86,'l'],par:5,L:484,path:[[0,0],[190,0],[330,24],[484,8]],prof:[14,7,6,4,7],w:20,sL:5,sR:6,amp:2.2,
+ wind:[160,3.5],tree:'broad',mix:[['broad',4],['broad2',3],['pine',1.5]],dens:.5,sky:'day',mt:'hills',g:{r:16,k:'tier',a:.018,b:0},bk:[[205,-26,9,1.7],[244,1,7.5,1.3],[262,28,7,1.3],[330,-25,8,1.6],[352,24,7,1.4],[402,-5,8,1],[446,19,8,1.3],[462,-19,8,1.5],[480,20,6,1.4],[500,-10,6,1]],pond:[[150,-50,20,1.5]],
+ d:'取自第 18 洞，Jack Nicklaus 設計。球道正中央 267 碼處就躺著一座大沙坑，果嶺前還有一座。',tip:'中央沙坑飛不過就走右邊。第二桿停在沙坑前，再用短桿上果嶺。',tk:1,tkf:1},
 {n:'南峰高爾夫球場',nk:'南峰',at:'南投',ll:[120.70,23.93],lb:[66,212,'l'],par:3,L:168,path:[[0,0],[168,6]],prof:[34,20,6,4],w:15,sL:16,sR:-34,amp:2.4,
  wind:[80,3],tree:'broad',bloom:1,dens:.9,sky:'mist',mt:'jag',cloud:-16,g:{r:14,k:'tilt',a:.03,b:.012},bk:[[152,-15,6,1.2],[156,17,5,1.3],[184,3,6,.7]],
  d:'Lee Trevino 設計，球場掛在山腰。遠眺九九峰，雨後像站在雲海上擊球。',tip:'落差約 30 公尺，實際碼數要扣掉一號桿以上。'},
-{n:'東洋棕梠湖高爾夫球場',nk:'棕梠湖',at:'嘉義番路',ll:[120.533,23.468],lb:[52,318,'l'],par:4,L:361,path:[[0,0],[170,10],[260,2],[361,-34]],prof:[8,5,4,6],w:16,sL:9,sR:4,amp:1.8,
- wind:[20,2.5],tree:'palm',dens:.55,sky:'warm',mt:'range',g:{r:15,k:'funnel',a:.05,b:0},bk:[[325,4,11,.8],[352,-22,7,1.4],[215,24,7,1.5]],pond:[[262,40,24,2]],
- d:'加藤俊輔設計，熱帶造景的渡假球場。第 14 洞「天堂與地獄」有少見的漏斗型果嶺。',tip:'果嶺像漏斗，落在邊緣也會滾向中央。敢攻就有鳥。'},
-{n:'大崗山高爾夫球場',nk:'大崗山',at:'高雄田寮',ll:[120.371,22.893],lb:[52,410,'l'],par:4,L:375,path:[[0,0],[150,-4],[250,-22],[375,-20]],prof:[9,5,5,7],w:16,sL:7,sR:9,amp:1.8,
- wind:[330,2],tree:'pine',dens:.8,sky:'night',mt:'hills',g:{r:14,k:'tilt',a:.016,b:.024},bk:[[218,18,8,1.4],[350,17,7,1.3],[362,-18,7,1.4]],pond:[[300,-2,20,.8],[195,-48,20,1.6]],
- d:'伊藤邦衛設計的森林球場，南台灣唯一有夜間照明。水池與沙坑沿山谷環置。',tip:'果嶺前橫著一座水池，第二桿寧長勿短。'},
+{n:'東洋棕梠湖高爾夫球場',nk:'棕梠湖',at:'嘉義番路',ll:[120.533,23.468],lb:[52,318,'l'],par:4,L:367,path:[[0,0],[190,8],[270,0],[367,-30]],prof:[11,6,4,6],w:16,sL:3,sR:9,amp:1.8,
+ wind:[20,2.5],tree:'palm',mix:[['palm',5],['broad',2],['broad2',2]],gold:1,dark:1,dens:.6,sky:'warm',mt:'range',g:{r:14,k:'tilt',a:.018,b:.01},bk:[[352,15,6,1.3],[205,25,7,1.5]],pond:[[238,-40,22,1.4,1],[290,-41,23,1.5,1],[340,-40,20,1.4,1]],cp:[30,'#a9a69c'],
+ d:'取自第 5 洞，加藤俊輔設計。球道略向左轉，從 220 碼的轉角起，左邊一路都是池塘，椰子樹排在岸邊。',tip:'左邊全是水。第一桿瞄右半邊，第二桿再攻果嶺右側。'},
+{n:'大崗山高爾夫球場',nk:'大崗山',at:'高雄田寮',ll:[120.371,22.893],lb:[52,410,'l'],par:4,L:368,path:[[0,0],[160,-6],[250,2],[368,34]],prof:[12,5,4,9],w:17,sL:7,sR:9,amp:1.8,
+ wind:[330,2],tree:'pine',mix:[['arau',4],['broad',2],['broad2',2],['tier',2]],dens:.85,sky:'night',mt:'hills',g:{r:14,k:'tilt',a:.016,b:.024},bk:[[212,18,8,1.4],[347,-10,8,1]],pond:[[155,-38,19,1.5]],cp:[31,'#8f948f'],
+ d:'取自第 11 洞，伊藤邦衛設計的森林球場，南部唯一的夜間球場。先下坡再上坡，左有水池、右有大沙坑。',tip:'第一桿停在右邊沙坑的左側。果嶺左前的大沙坑很深，瞄右半邊。'},
 {n:'山湖觀高爾夫球場',nk:'山湖觀',at:'屏東高樹',ll:[120.631,22.731],lb:[262,474,'r'],par:3,L:148,path:[[0,0],[148,0]],prof:[7,3,2,2],w:13,sL:9,sR:9,amp:1.6,
  wind:[285,3.5],tree:'palm',dens:.5,sky:'warm',mt:'range',island:1,hall:1,g:{r:12.5,k:'wave',a:.012,b:.01},bk:[[153,9.5,2.6,1]],pond:[[146,0,42,1]],
  d:'代表洞是第 12 洞的島果嶺，三桿洞四面環水，後方是飛簷紅瓦的會館。',tip:'沒有退路。瞄果嶺中央，別管旗桿。'},
@@ -299,7 +299,36 @@ const H=[
  d:'1976 年建成，因為位在新化，也常被叫做新化球場。球道窄、樹林密，第 14 洞旁就是虎頭埤。',tip:'左邊是虎頭埤，右邊是樹林。用好控制的桿子開球。',tk:1,tkf:1},
 {n:'南一高爾夫鄉村俱樂部',nk:'南一',at:'台南關廟',ll:[120.33,22.912],lb:[52,430,'l'],par:3,L:157,path:[[0,0],[157,2]],prof:[8,5,3,4],w:15,sL:4,sR:4,amp:1.4,
  wind:[178,5],tree:'palm',dens:.45,sky:'bright',mt:'range',g:{r:15,k:'tier',a:.014,b:0},bk:[[142,-15,6,1.3],[146,17,6,1.3],[172,-9,6,.8],[173,10,6,.8]],pond:[[88,0,36,.9]],
- d:'渡邊弘設計，全場 57 座沙坑、11 個大水池，球道多是南北走向。最後一洞要飛越大水池。',tip:'逆風又要過水，多拿一號桿，寧可打長。'}];
+ d:'渡邊弘設計，全場 57 座沙坑、11 個大水池，球道多是南北走向。最後一洞要飛越大水池。',tip:'逆風又要過水，多拿一號桿，寧可打長。'},
+/* 精選九洞：依各球場官網與實景照片 */
+{n:'美麗華高爾夫鄉村俱樂部 西區第 9 洞',nk:'美麗華西9',at:'新北林口',ll:[121.335,25.095],lb:[84,60,'l'],par:5,L:497,path:[[0,0],[200,8],[340,-10],[497,-60]],prof:[11,6,5,5,7],w:20,sL:2,sR:9,amp:2,
+ wind:[230,3],tree:'broad',mix:[['broad',4],['broad2',3],['pine',1.5]],dens:.5,sky:'day',mt:'hills',g:{r:16,k:'wave',a:.012,b:.012},bk:[[215,28,9,1.7],[241,26,8,1.4],[266,30,7,1.2],[345,26,9,1.5],[374,23,7,1.2],[455,20,8,1.4],[478,17,6,1.2],[490,-17,6,1.3],[513,11,6,.9]],pond:[[165,-54,28,1.6,1],[235,-54,30,1.7,1],[315,-54,31,1.7,1],[395,-52,29,1.6,1]],cp:[36,'#b3b0a6'],
+ d:'美麗華的代表洞，五桿 544 碼。左狗腿球道緊貼著寬廣的湖面走，每一桿都要小心。',tip:'左邊整條都是湖。寧可偏右，分三桿推到果嶺。'},
+{n:'美麗華高爾夫鄉村俱樂部 第 14 洞',nk:'美麗華14',at:'新北林口',ll:[121.335,25.095],lb:[84,104,'l'],par:4,L:356,path:[[0,0],[170,2],[356,10]],prof:[6,5,6,9,13],w:17,sL:8,sR:3,amp:2,
+ wind:[75,4.5],tree:'broad',mix:[['broad',4],['broad2',3],['pine',1.5]],dens:.55,sky:'bright',mt:'hills',g:{r:16,k:'tier3',a:.012,b:0},bk:[[192,-26,8,1.6],[220,-25,7,1.4],[328,-19,6,1.4],[345,-20,6,1.2],[361,-20,6,1.2]],pond:[[175,47,24,1.6,1],[232,49,24,1.6,1]],cp:[-34,'#b3b0a6'],
+ d:'難度很高的上坡四桿洞。風把球吹向右側水塘，太左又是沙坑，果嶺是三層波浪往左傾。碼數為遊戲設定。',tip:'第一桿守住球道中間。第二桿上坡，多拿一號桿，瞄旗桿右邊。'},
+{n:'東華菁英高爾夫俱樂部 第 7 洞',nk:'東華7',at:'新北林口',ll:[121.290,25.110],lb:[84,148,'l'],par:4,L:363,path:[[0,0],[80,-3],[180,-12],[270,-4],[363,8]],prof:[15,7,5,5,7],w:18,sL:3,sR:9,amp:1.8,obR:42,
+ wind:[290,3.5],tree:'broad',mix:[['broad',4],['broad2',4],['bloomW',.3]],dens:.95,sky:'day',mt:'hills',g:{r:15,k:'tilt',a:.018,b:.012},reed:1,bk:[[158,-16,7,1.3],[206,24,6,1.4],[222,27,5,1.2],[238,23,5.5,1.1],[322,-27,6,1.8],[341,-26,7,1.7],[360,-25,7,1.7],[377,-19,6,1.3]],pond:[[88,-37,25,1.5],[338,-60,25,1.4]],cp:[31,'#a7a8a4'],
+ d:'2000 年獲選世界 500 大球洞。左側先是一座大池塘，果嶺左邊又有約 70 公尺長的沙坑和水池，右側沙坑外就是界外。',tip:'全場最難的一洞。第一桿走球道左半邊，第二桿瞄果嶺右半邊。'},
+{n:'東華菁英高爾夫俱樂部 第 12 洞',nk:'東華12',at:'新北林口',ll:[121.290,25.110],lb:[84,192,'l'],par:5,L:471,path:[[0,0],[220,16],[330,22],[405,8],[471,-40]],prof:[22,9,5,5,6],w:20,sL:6,sR:12,amp:1.8,
+ wind:[320,3.5],tree:'broad',mix:[['broad',4],['broad2',4],['arau',1.5]],dens:.95,sky:'bright',mt:'hills',g:{r:15,k:'tilt',a:-.014,b:.016},bk:[[196,34,6.5,1.2],[211,40,7,1.2],[487,13,5,1.1],[493,4,5,.9]],pond:[[292,-34,23,1.1,1],[328,-42,26,1.1,1],[368,-45,27,1.1,1],[408,-46,25,1,1],[434,-36,17,.9,1]],cp:[37,'#c08a90'],
+ d:'視野開闊的五桿洞。球道左邊是一座斜長的大水池，一直延伸到果嶺前，池邊堆著亂石。',tip:'安全走右邊球道，分三桿上果嶺。想抓老鷹，第二桿就直接飛越水池。'},
+{n:'東洋棕梠湖高爾夫球場 第 14 洞',nk:'棕梠湖14',at:'嘉義番路',ll:[120.533,23.468],lb:[78,300,'l'],par:3,L:189,path:[[0,0],[189,0]],prof:[10,5,4,6],w:15,sL:13,sR:5,amp:1.6,
+ wind:[30,2],tree:'palm',mix:[['palm',5],['broad',2],['broad2',2.5]],gold:1,dark:1,dens:.75,sky:'warm',mt:'range',g:{r:15,k:'funnel',a:.05,b:0},bk:[[136,-19,3.9,1]],pond:[[82,-10,34,1.05,1],[122,-15,38,1,1]],isl:[[136,-19,11.5,.8,1.7,'dune']],cp:[37,'#a9a69c'],
+ d:'招牌洞「天堂與地獄」。開球飛越池塘，後面是漏斗型果嶺。池中小島距離 149 碼，有個直徑 7.8 公尺的大洞，打進去也算進洞！',tip:'選果嶺，還是賭小島的大洞？瞄左邊小島，用 149 碼的桿子。'},
+{n:'東洋棕梠湖高爾夫球場 第 12 洞',nk:'棕梠湖12',at:'嘉義番路',ll:[120.533,23.468],lb:[78,340,'l'],par:4,L:380,path:[[0,0],[200,4],[380,0]],prof:[12,7,6,6,8],w:18,sL:7,sR:-3,amp:2.4,obR:46,
+ wind:[340,2],tree:'palm',mix:[['palm',6],['broad',2],['broad2',2]],gold:1,dark:1,dens:.75,sky:'warm',mt:'range',g:{r:18,k:'lr2',a:.008,b:0,e:.72},bk:[[288,24,7,1.3],[311,25,8,1.2],[334,23,7,1.1],[361,3,7,.75]],pond:[],cp:[-33,'#a9a69c'],
+ d:'「美女與野獸」。大片沙坑一路排到果嶺前，橫長的果嶺分左右兩層，往右傾斜。官方 463 碼，遊戲縮短成一般梯台的長度。',tip:'沙坑都在右邊，全程走左半邊。果嶺左高右低，瞄左邊讓球滾下來。'},
+{n:'大崗山高爾夫球場 第 14 洞',nk:'大崗山14',at:'高雄田寮',ll:[120.371,22.893],lb:[78,384,'l'],par:5,L:424,path:[[0,0],[120,-14],[215,-32],[350,-44],[424,2]],prof:[17,8,6,8,18],w:19,sL:-6,sR:16,amp:1.8,tilt:.05,obB:36,
+ wind:[180,2],tree:'pine',mix:[['broad',4],['broad2',3],['tier',1.5],['arau',1.5]],pole:1,dens:1.05,sky:'day',mt:'hills',g:{r:13.5,k:'tilt',a:.016,b:.014},bk:[[402,-18,5,1.2],[414,-20,4.5,1.5]],pond:[[150,-60,20,1.3]],cp:[27,'#b3b3ad'],
+ d:'大 S 型的五桿洞，先窄後寬、先下坡再上坡。球道由右往左傾，果嶺像砲台一樣高高在上，後面就是界外。',tip:'第一桿瞄右邊，球會自己往左滾。攻果嶺要算上坡，但別打太長。'},
+{n:'大崗山高爾夫球場 第 16 洞',nk:'大崗山16',at:'高雄田寮',ll:[120.371,22.893],lb:[78,426,'l'],par:3,L:184,path:[[0,0],[184,4]],prof:[8,4,3.5,5,6],w:17,sL:3,sR:5,amp:1.2,
+ wind:[260,2],tree:'broad',mix:[['tier',3],['broad',3],['broad2',3],['palm',.6]],pole:1,dens:.8,sky:'bright',mt:'hills',g:{r:14,k:'tilt',a:.016,b:.012},bk:[[137,23,6,1.2],[196,-16,4.5,1]],pond:[[42,-38,20,1.3,1],[76,-40,23,1.2,1],[104,-45,17,1,1]],isl:[[86,-30,8,.8,.8,'stone']],cp:[36,'#b9b8b2'],
+ d:'201 碼的長三桿洞。左邊水池裡有一座孤島，島上立著一群奇石，是日本景觀設計師親自監工堆出來的。',tip:'左邊是水，右側 150 碼處有沙坑。用長一點的桿子，瞄果嶺中央。'},
+{n:'大崗山高爾夫球場 夜間第 19 洞',nk:'大崗山19',at:'高雄田寮',ll:[120.371,22.893],lb:[78,468,'l'],par:4,L:384,path:[[0,0],[170,2],[384,-8]],prof:[14,7,5,6,10],w:19,sL:10,sR:4,amp:1.6,obB:30,
+ wind:[210,2],tree:'broad',mix:[['tier',4],['broad',3],['broad2',2],['arau',2]],dens:.8,sky:'night',mt:'hills',g:{r:15,k:'tilt',a:-.014,b:.018},bk:[[368,-19,5,1.3],[380,20,5,1.1],[405,5,4.5,.6]],pond:[[44,30,15,1.1],[160,-46,18,1.4]],club:[58,-4],cp:[-27,'#8f948f'],
+ d:'大崗山晚上才開放的隱藏洞，滿場燈光。發球台右前方和左側各有一座水池，果嶺後方就是會館。官方 452 碼，遊戲縮短成一般梯台的長度。',tip:'第一桿打球道中間。果嶺兩側有沙坑，後面是界外，短一點比長好。'}];
+
 
 // 球桿：桿面角(度)、初速(英里/時)、起飛角(度)、倒旋(轉/分)、停球能力、建議球位、建議握把。落地距離由飛行模型算出
 const CLM=[['一號木桿','1W',10.5,155,12.3,2600,.2,.85,.05],['五號木桿','5W',18,141,12,4100,.3,.62,.12],['Hybrid 3 號','19°',19,137,12.8,4300,.33,.5,.16],['Hybrid 4 號','22°',22,131,14.2,4650,.36,.44,.2],
@@ -331,21 +360,25 @@ const cx=s=>herm(C.path,s);
 const half=s=>{const {f0,f1,w}=C;if(s<f0||s>f1)return 0;const e=Math.min(s-f0,f1-s);return w*(.88+.28*noise(s/38,C.id*7))*Math.sqrt(clamp(e/16,0,1)*(2-clamp(e/16,0,1)))};
 function base(x,z){const s=-z,u=x-cx(s),a=Math.abs(u),w=C.w;
  let h=herm(C.pr,s)+(u<0?C.sL:C.sR)*sm(w+5,w+115,a)+C.amp*2*(noise(x/42+C.id*31,z/42)-.5)*mix(.35,1,sm(w,w+30,a))+(noise(x/160+5,z/160)-.4)*34*sm(170,520,Math.max(a,s-C.L-20,-s))*(C.links?.3:1);
+ if(C.tilt)h+=C.tilt*clamp(u,-34,34)*sm(40,90,s)*sm(C.L-10,C.L-60,s);
  if(C.bank)h+=C.bank*sm(w-5,w+20,-u)*sm(55,85,s)*sm(C.L-8,C.L-40,s); // 左側邊坡，球會滾回球道
  if(C.coast){const [k,at,lv]=C.coast,j=(noise(x/50,z/50)-.5)*22,d=(k=='L'?-u:k=='R'?u:s-C.L+a*.05)-at+j;h=mix(h,lv-7,sm(-6,30,d))}
  return h}
 function H0(x,z){let h=base(x,z);
  h=mix(h,C.pr[0][1]+.6,sm(17,6,Math.max(Math.abs(x),Math.abs(z)-2)));
  {const d=Math.max(Math.abs(x-C.tx),Math.abs(z+C.tf)-1.5);if(d<15)h=mix(h,C.ty,sm(15,5.5,d))} // 紅 tee 平台
- for(const p of C.ponds){const d=(bQ(p,x,z)-1)*p.r;if(d<16){h=mix(h,p.y+.55,sm(16,1,d));if(d<1.5)h-=2.6*sm(1.5,-5,d)}}
+ for(const [p,A] of C.pg){let d=1e3;for(const o of A)d=Math.min(d,(bQ(o,x,z)-1)*o.r);if(d<16){h=mix(h,p.y+.55,sm(16,1,d));if(d<1.5)h-=2.6*sm(1.5,-5,d)}}
+ for(const v of C.isls){const q=bQ(v,x,z);if(q<1.3)h=Math.max(h,mix(v.y-1.6,v.y+.45+v.dp*sm(1,.25,q)*(v.kind=='dune'?.55+.9*noise(x*.3+7,z*.3):1),sm(1.22,.98,q)))}
  for(const v of C.guls){const q=bQ(v,x,z);if(q<1.1)h-=v.dp*sm(1.08,.5,q)}
  const g=C.G,q=bQ(g,x,z);if(q<3){const dx=x-g.x,dz=z-g.z;let gy=g.y;
   if(g.k=='tilt')gy+=dx*g.a+dz*-g.b+.12*Math.sin(dx*.28+1)*Math.cos(dz*.25);
   if(g.k=='wave')gy+=.16*Math.sin(dx*.3)*Math.cos(dz*.27+1)+dx*g.a+dz*g.b;
   if(g.k=='tier')gy+=.34*sm(5,-5,dz)+dx*g.a*.5;
+  if(g.k=='tier3')gy+=.2*sm(7.5,2.5,dz)+.2*sm(-2.5,-7.5,dz)+dx*g.a;
+  if(g.k=='lr2')gy+=.3*sm(4.5,-4.5,dx)-dx*g.a;
   if(g.k=='funnel')gy+=.95*sm(.12,1.2,q)-.1;
   h=mix(h,gy,sm(1.2+C.skirt/g.r,1.14,q))}
- for(const b of C.bunks){const k=bQ(b,x,z);if(k<1.35)h+=k<1?-(.35+b.r*.075)*sm(1,.45,k):.18*sm(1.35,1.05,k)*sm(.98,1.05,k)}
+ {let ct=0,rm=0;for(const b of C.bunks){const k=bQ(b,x,z);if(k<1)ct=Math.max(ct,(.35+b.r*.075)*sm(1,.45,k));else if(k<1.35)rm=Math.max(rm,.18*sm(1.35,1.05,k)*sm(.98,1.05,k))}h+=ct?-ct:rm}
  return h}
 const X0=-184,XW=368,GS=2;
 function hAt(x,z){const gx=clamp((x-X0)/GS,0,C.nx-1.001),gz=clamp((z-C.z0)/GS,0,C.nz-1.001),i=gx|0,j=gz|0,a=gx-i,b=gz-j,h=C.hm,n=C.nx,k=j*n+i,A=h[k],B=h[k+1],D=h[k+n],E=h[k+n+1];
@@ -359,7 +392,7 @@ const grainA=(x,z)=>{const g=C.G,a=x-g.x,b=z-g.z;return g.ga+.75*Math.sin(a*.2+g
 const grain=(x,z)=>{const a=grainA(x,z);return[Math.sin(a),-Math.cos(a)]},GRN=.16;
 const grainOn=(x,z,dx,dz)=>{const g=grain(x,z),l=Math.hypot(dx,dz)||1;return(g[0]*dx+g[1]*dz)/l}; // +1 順草、-1 逆草
 const grainLine=()=>{let q=0;for(let i=1;i<6;i++){const t=i/6;q+=grainOn(mix(G.x,C.pin.x,t),mix(G.z,C.pin.z,t),C.pin.x-G.x,C.pin.z-G.z)/5}return q};
-const isOB=(x,z)=>{const s=-z,u=x-cx(s);return u>C.obR||u<-C.obL||s<-38||s>C.L+72||C.guls.some(v=>v.ob&&bQ(v,x,z)<.93)};
+const isOB=(x,z)=>{const s=-z,u=x-cx(s);return u>C.obR||u<-C.obL||s<-38||s>C.L+C.obB||C.guls.some(v=>v.ob&&bQ(v,x,z)<.93)};
 const isPen=(x,z)=>!!C.pR&&x-cx(-z)>C.pR; // 紅樁處罰區
 
 /* ───────── 渲染 ───────── */
@@ -426,7 +459,7 @@ function boards(tex,arr,cols,rows,sway,dyn){const g=new T.InstancedBufferGeometr
 // 岩石
 const rockG=[1,2,3].map(k=>{const g=new T.IcosahedronGeometry(1,5),p=g.attributes.position,n=new T.Vector3;for(let i=0;i<p.count;i++){n.fromBufferAttribute(p,i);const a=fbm(n.x*1.1+k*9+n.z*.7,n.y*1.1+k*5-n.z*.6),b=fbm(n.x*3+k*3+n.y*2,n.z*3+k),q=.62+a*.62+(b-.5)*.22;n.multiplyScalar(q);if(n.y>.5)n.y=.5+(n.y-.5)*.45;p.setXYZ(i,n.x*1.25,n.y*.78,n.z)}const m=mergeV(g);return m});
 function mergeV(g){const p=g.attributes.position,map={},ix=[],V=[];for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();if(map[k]==null){map[k]=V.length/3;V.push(p.getX(i),p.getY(i),p.getZ(i))}ix.push(map[k])}const o=new T.BufferGeometry;o.setAttribute('position',new T.Float32BufferAttribute(V,3));o.setIndex(ix);o.computeVertexNormals();return o}
-let rockM=null;const rockMat=()=>rockM||(rockM=(()=>{const m=new T.MeshLambertMaterial({color:'#ffffff'});m.onBeforeCompile=s=>{s.uniforms.rk={value:TX.rock};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 rp,rn;').replace('#include <begin_vertex>','#include <begin_vertex>\nrp=(instanceMatrix*vec4(position,1.)).xyz;rn=normalize(mat3(instanceMatrix)*normal);');
+const spireG=[1,2].map(k=>{const g=new T.IcosahedronGeometry(1,5),p=g.attributes.position,n=new T.Vector3;for(let i=0;i<p.count;i++){n.fromBufferAttribute(p,i);const a=fbm(n.x*2.2+k*9,n.z*2.2+n.y*1.4),b=fbm(n.x*5+k,n.z*5+n.y*4),t=(n.y+1)/2,q=(1-.78*Math.pow(t,1.3))*(.55+a*.8)+(b-.5)*.22;p.setXYZ(i,n.x*q+(a-.5)*t*.7,n.y+(b-.5)*.2,n.z*q*.8)}return mergeV(g)});let rockM=null;const rockMat=()=>rockM||(rockM=(()=>{const m=new T.MeshLambertMaterial({color:'#ffffff'});m.onBeforeCompile=s=>{s.uniforms.rk={value:TX.rock};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 rp,rn;').replace('#include <begin_vertex>','#include <begin_vertex>\nrp=(instanceMatrix*vec4(position,1.)).xyz;rn=normalize(mat3(instanceMatrix)*normal);');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 rp,rn;uniform sampler2D rk;').replace('#include <color_fragment>','#include <color_fragment>\nvec3 w=pow(abs(rn),vec3(4.));w/=w.x+w.y+w.z;vec3 q=rp*.55;vec3 rc=texture2D(rk,q.zy).rgb*w.x+texture2D(rk,q.xz).rgb*w.y+texture2D(rk,q.xy).rgb*w.z;diffuseColor.rgb=mix(rc*1.9,rc*vec3(.95,1.25,.5),smoothstep(.55,.95,rn.y)*.55);')};return m})());
 // 草地細節貼圖
 function groundMat(map){const m=new T.MeshLambertMaterial(map?{map}:{vertexColors:true});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{tf:{value:TX.turf},cn:{value:TX.canopy},gC:{value:new T.Vector4(C.G.x,C.G.z,C.G.r,C.G.e)},gP:{value:new T.Vector2(C.G.p,C.G.ga)},cP:{value:cp}});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=position;');
@@ -446,17 +479,17 @@ function merge(ps){const P=[],N=[],K=[];for(const [g0,c,m,c2] of ps){let g=g0.in
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));return g}
 const M4=(x,y,z,sx=1,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(sx,sy,sz));
 const vmat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),lam=(c,o)=>new T.MeshLambertMaterial(Object.assign({color:c},o));
-const TR={broad:{r:3.7,y:6.5,ry:3.9,w:9.4,h:11.4},pine:{r:2.5,y:7.4,ry:6.2,w:12,h:15},palm:{r:3,y:8.6,ry:1.7,w:9.2,h:11.5}},CELL={broad:[0,2],broad2:[1,1],pine:[3,4],palm:[5,5],bloomW:[6,6],bloomP:[7,7]};
+const TR={broad:{r:3.7,y:6.5,ry:3.9,w:9.4,h:11.4},pine:{r:2.5,y:7.4,ry:6.2,w:12,h:15},palm:{r:3.4,y:10.2,ry:2.1,w:11.4,h:14.2},arau:{r:2.2,y:9.6,ry:8,w:14.5,h:18},tier:{r:3.9,y:7,ry:3.4,w:10.4,h:13}},CELL={broad:[0,2],broad2:[1,1],pine:[3,4],palm:[10,11,12],arau:[13,13],tier:[14,14],bloomW:[6,6],bloomP:[7,7]};
 let W=null;const trash=new Set;
 
 function build(id){
  if(W){sc.remove(W);trash.forEach(o=>o.dispose());trash.clear()}
  const D={...H[id],sky:store.tod||H[id].sky};seed=id*977+13;W=new T.Group;sc.add(W);const keep=o=>(trash.add(o),o);
- C={...D,id,obL:D.obL||78,obR:D.obR||78,skirt:D.island?2.6:11,ponds:[],bunks:[],guls:[]};const L=C.L;
+ C={...D,id,obB:D.obB||72,obL:D.obL||78,obR:D.obR||78,skirt:D.island?2.6:11,ponds:[],bunks:[],guls:[]};const L=C.L;
  C.pr=D.prof.map((v,i,a)=>[i*L/(a.length-1),v]);C.f0=D.par==3?L-(D.island?0:42):L*.16+30;C.f1=D.island?0:L-4;
- const at=(b,p)=>({x:cx(b[0])+b[1],z:-b[0],r:b[2],e:b[3],p});
- C.ponds=(D.pond||[]).map((b,i)=>{const o=at(b,D.island?.6:i*2+id);o.y=base(o.x,o.z)-.7;return o});C.guls=(D.gul||[]).map((b,i)=>({...at(b,i+id*.7),dp:b[4],ob:b[5]}));C.bunks=D.bk.map((b,i)=>at(b,i*1.7+id));
- C.G={x:cx(L),z:-L,r:D.g.r,e:1.12,p:id*1.3,k:D.g.k,a:D.g.a,b:D.g.b};C.G.ga=id*2.4+.6;C.tf=Math.round(L*.18);C.tx=cx(C.tf);C.ty=base(C.tx,-C.tf)+.5;C.G.y=D.island?C.ponds[0].y+1.3:base(C.G.x,C.G.z)+.7;
+ const inIsl=(x,z,q=1.05)=>C.isls.some(v=>bQ(v,x,z)<q),at=(b,p)=>({x:cx(b[0])+b[1],z:-b[0],r:b[2],e:b[3],p});
+ C.ponds=(D.pond||[]).map((b,i)=>{const o=at(b,D.island?.6:i*2+id);o.y=base(o.x,o.z)-.7;o.gp=b[4]||-1-i;return o});C.pg=[...new Set(C.ponds.map(p=>p.gp))].map(k=>{const A=C.ponds.filter(p=>p.gp==k),y=Math.min(...A.map(p=>p.y));A.forEach(p=>p.y=y);return[A[0],A]});C.isls=(D.isl||[]).map((b,i)=>({...at(b,i+id),dp:b[4],kind:b[5],y:C.ponds[0].y}));C.guls=(D.gul||[]).map((b,i)=>({...at(b,i+id*.7),dp:b[4],ob:b[5]}));C.bunks=D.bk.map((b,i)=>at(b,i*1.7+id));
+ C.G={x:cx(L),z:-L,r:D.g.r,e:D.g.e||1.12,p:id*1.3,k:D.g.k,a:D.g.a,b:D.g.b};C.G.ga=id*2.4+.6;C.tf=Math.round(L*.18);C.tx=cx(C.tf);C.ty=base(C.tx,-C.tf)+.5;C.G.y=D.island?C.ponds[0].y+1.3:base(C.G.x,C.G.z)+.7;
  const pa=D.g.k=='funnel'?[0,0]:[(rnd()-.5)*.9*C.G.r,(rnd()-.5)*.9*C.G.r];C.pin={x:C.G.x+pa[0],z:C.G.z+pa[1]};
  const wd=(D.wind[0]+(rnd()-.5)*20)*PI/180,wv=D.wind[1]*.7;C.W=[Math.sin(wd)*wv,-Math.cos(wd)*wv];C.wv=wv;C.sky=D.sky;C.temp=store.temp??25;C.hum=Math.round(clamp(({dawn2:91,dawn:88,morn:78,day:76,bright:72,noon:63,warm:70,dusk:75,mist:93,night:84}[D.sky]||75)+(rnd()-.5)*12-(C.temp-25)*.6,38,98));setAir();C.wa=wd;
  C.z0=-(L+110);C.nx=XW/GS+1;C.nz=Math.ceil((L+168)/GS)+1;C.hm=new Float32Array(C.nx*C.nz);
@@ -464,41 +497,46 @@ function build(id){
  C.pin.y=hAt(C.pin.x,C.pin.z);
  // 樹木
  const trees=[],key=D.tree,place=(x,z,k,s)=>trees.push({x,z,y:hAt(x,z),k,s,r:rnd()*6.28,c:.82+rnd()*.32});
- for(let i=0,n=2600*D.dens;i<n;i++){const s=-50+rnd()*(L+150),u=(rnd()<.5?-1:1)*(C.w+8+Math.pow(rnd(),1.15)*120),x=cx(s)+u,z=-s;if(Math.abs(x)>178||s>L+104||(Math.abs(s)<14&&Math.abs(x)<11)||bQ(C.G,x,z)<2)continue;
+ for(let i=0,n=2600*D.dens;i<n;i++){const s=-50+rnd()*(L+150),u=(rnd()<.5?-1:1)*(C.w+8+Math.pow(rnd(),1.15)*120),x=cx(s)+u,z=-s;if(Math.abs(x)>178||s>L+104||(Math.abs(s)<14&&Math.abs(x)<11)||bQ(C.G,x,z)<2||D.club&&Math.abs(x-cx(L)-D.club[1])<34&&s>L+16&&s<L+D.club[0]+14)continue;if(D.cp&&Math.abs(u-D.cp[0])<4.5)continue;
   if(s<-8&&Math.abs(x)<9)continue;if(D.par==3&&Math.abs(u)<(D.island?26:20))continue;if(surf(x,z)=='water'||C.ponds.some(p=>bQ(p,x,z)<1.25)||C.guls.some(p=>bQ(p,x,z)<1.15)||C.bunks.some(b=>bQ(b,x,z)<1.5))continue;if(D.coast&&hAt(x,z)<D.coast[2]+2.5)continue;
   if(trees.some(t=>Math.abs(t.x-x)<3.1&&Math.abs(t.z-z)<3.1))continue;
-  let k=key;if(key=='broad'){const r=rnd();k=D.bloom&&r<.2?'bloomW':D.bloom&&r<.32?'bloomP':D.flower&&r<.08?'bloomP':r<.5?'broad':r<.82?'broad2':'pine'}else if(rnd()<.3)k=rnd()<.6?'broad':'broad2';place(x,z,k,.75+rnd()*.65)}
+  let k=key;if(D.mix){let q=rnd()*D.mix.reduce((a,m)=>a+m[1],0);for(const m of D.mix){k=m[0];if((q-=m[1])<0)break}}else if(key=='broad'){const r=rnd();k=D.bloom&&r<.2?'bloomW':D.bloom&&r<.32?'bloomP':D.flower&&r<.08?'bloomP':r<.5?'broad':r<.82?'broad2':'pine'}else if(rnd()<.3)k=rnd()<.6?'broad':'broad2';place(x,z,k,.75+rnd()*.65)}
  (D.big||[]).forEach(b=>place(cx(b[0])+b[1],-b[0],'broad2',2.1));
  C.trees=trees.map(t=>{const q=TR[t.k]||TR.broad;return{x:t.x,z:t.z,y:t.y,tr:.3*t.s,th:q.y*t.s,cy:t.y+q.y*t.s,r:q.r*t.s,ry:q.ry*t.s}});C.cell={};C.trees.forEach(t=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const k=(Math.floor(t.x/14)+i)+','+(Math.floor(t.z/14)+j);(C.cell[k]=C.cell[k]||[]).push(t)}});
  const inst=(g,arr,m=vmat)=>{if(!arr.length)return;const I=new T.InstancedMesh(g,m,arr.length);arr.forEach((t,i)=>{I.setMatrixAt(i,M4(t.x,t.y,t.z,t.s,t.s*(t.sy||1),t.s,0,t.r,0));I.setColorAt(i,new T.Color(t.c,t.c,t.c))});I.frustumCulled=false;keep(I);W.add(I)};
- const bd=(t,k)=>{const q=TR[k]||TR.broad,c=CELL[k];return{x:t.x,y:t.y-.25,z:t.z,w:q.w*t.s,h:q.h*t.s,k:c[hs(t.x*7|0,t.z*7|0)<.5?0:1],f:hs(t.z*5|0,t.x*5|0)<.5,c:t.c}};
+ const bd=(t,k)=>{const q=TR[k]||TR.broad,c=CELL[k];return{x:t.x,y:t.y-.25,z:t.z,w:q.w*t.s,h:q.h*t.s,k:c[Math.min(c.length-1,hs(t.x*7|0,t.z*7|0)*c.length|0)],f:hs(t.z*5|0,t.x*5|0)<.5,c:t.c}};
  const bl=trees.map(t=>bd(t,t.k));
  // 樹海：球道外一路鋪到山腳
- for(let i=0,n=D.links?500:D.dens<.6?2600:4200;i<n;i++){const a=rnd()*6.283,r=120+Math.pow(rnd(),.8)*430,x=Math.sin(a)*r,z=-L/2+Math.cos(a)*(r+L*.35);if(x>X0-4&&x<X0+XW+4&&z>C.z0-4&&z<62)continue;const y=H0(x,z);if(D.coast&&y<D.coast[2]+3)continue;let k=rnd()<.42?'pine':rnd()<.6?'broad':'broad2';if(D.tree=='palm'&&rnd()<.12)k='palm';bl.push(bd({x,z,y,s:.95+rnd()*.75,c:.72+rnd()*.3},k))}
- const T1=boards(TX.trees,bl,5,2,.026);
- const sb=[];for(let i=0;i<(D.links?14:150);i++){const side=rnd()<.5?-1:1,s=rnd()<.3?rnd()*16-8:rnd()*L,x=cx(s)+side*(s<10?11+rnd()*7:C.w+9+rnd()*8),z=-s;if(bQ(C.G,x,z)<1.7||['rough','deep'].indexOf(surf(x,z))<0)continue;const q=.75+rnd()*.8;sb.push({x,z,y:hAt(x,z)-.15,w:3*q,h:3.75*q,k:rnd()<(D.flower||D.bloom?.6:.25)?8:9,f:rnd()<.5,c:.85+rnd()*.3})}boards(TX.trees,sb,5,2,.05);
+ for(let i=0,n=D.links?500:D.dens<.6?2600:4200;i<n;i++){const a=rnd()*6.283,r=120+Math.pow(rnd(),.8)*430,x=Math.sin(a)*r,z=-L/2+Math.cos(a)*(r+L*.35);if(x>X0-4&&x<X0+XW+4&&z>C.z0-4&&z<62)continue;const y=H0(x,z);if(D.coast&&y<D.coast[2]+3)continue;let k=rnd()<.42?'pine':rnd()<.6?'broad':'broad2';if(D.tree=='palm'&&rnd()<.3)k='palm';else if(D.mix&&D.tree!='palm'&&rnd()<.3)k=D.mix[rnd()*D.mix.length|0][0];bl.push(bd({x,z,y,s:.95+rnd()*.75,c:.72+rnd()*.3},k))}
+ const T1=boards(TX.trees,bl,5,3,.026);
+ const sb=[];for(let i=0;i<(D.links?14:150);i++){const side=rnd()<.5?-1:1,s=rnd()<.3?rnd()*16-8:rnd()*L,x=cx(s)+side*(s<10?11+rnd()*7:C.w+9+rnd()*8),z=-s;if(bQ(C.G,x,z)<1.7||['rough','deep'].indexOf(surf(x,z))<0)continue;const q=.75+rnd()*.8;sb.push({x,z,y:hAt(x,z)-.15,w:3*q,h:3.75*q,k:rnd()<(D.flower||D.bloom?.6:.25)?8:9,f:rnd()<.5,c:.85+rnd()*.3})}boards(TX.trees,sb,5,3,.05);
  // 草海：整洞長草，加上球邊的近景草
- C.tl=D.links?[1.45,1.22,.95]:[1,1,1];const tf=[];for(let i=0;i<30000&&tf.length<13000;i++){const s=-20+rnd()*(L+50),x=cx(s)+(rnd()<.5?-1:1)*(C.w+4+rnd()*rnd()*46),z=-s,k=surf(x,z);if(k!='rough'&&k!='deep'||bQ(C.G,x,z)<1.3)continue;const dp=k=='deep',h=(dp?.55:.24)*(D.links?1.35:1)*(.7+rnd()*.7);tf.push({x,z,y:hAt(x,z)-.03,w:dp?1.15:.7,h,k:rnd()*4|0,f:rnd()<.5,c:.85+rnd()*.35})}boards(TX.grass,tf,4,1,.42).material.uniforms.tint.value.set(...C.tl);
- for(const v of C.guls){const t2=[],b2=[];for(let i=0;i<900;i++){const a=rnd()*6.283,q=Math.sqrt(rnd())*.94,r=bR(v,a)*q,x=v.x+Math.cos(a)*r,z=v.z+Math.sin(a)*r*v.e,h=.7+rnd()*.9;t2.push({x,z,y:hAt(x,z)-.05,w:h*1.7,h,k:rnd()*4|0,f:rnd()<.5,c:.5+rnd()*.35});if(i<(v.ob?70:0)&&q<.85){const w=2.4+rnd()*2.4;b2.push({x,z,y:hAt(x,z)-.3,w,h:w*1.25,k:9,f:rnd()<.5,c:.5+rnd()*.3})}}boards(TX.grass,t2,4,1,.3);if(b2.length)boards(TX.trees,b2,5,2,.04)}
+ C.tl=D.links?[1.45,1.22,.95]:D.gold?[1.42,1.2,.82]:[1,1,1];const tf=[];for(let i=0;i<30000&&tf.length<13000;i++){const s=-20+rnd()*(L+50),x=cx(s)+(rnd()<.5?-1:1)*(C.w+4+rnd()*rnd()*46),z=-s,k=surf(x,z);if(k!='rough'&&k!='deep'||bQ(C.G,x,z)<1.3)continue;const dp=k=='deep',h=(dp?.55:.24)*(D.links?1.35:1)*(.7+rnd()*.7);tf.push({x,z,y:hAt(x,z)-.03,w:dp?1.15:.7,h,k:rnd()*4|0,f:rnd()<.5,c:.85+rnd()*.35})}boards(TX.grass,tf,4,1,.42).material.uniforms.tint.value.set(...C.tl);
+ for(const v of C.guls){const t2=[],b2=[];for(let i=0;i<900;i++){const a=rnd()*6.283,q=Math.sqrt(rnd())*.94,r=bR(v,a)*q,x=v.x+Math.cos(a)*r,z=v.z+Math.sin(a)*r*v.e,h=.7+rnd()*.9;t2.push({x,z,y:hAt(x,z)-.05,w:h*1.7,h,k:rnd()*4|0,f:rnd()<.5,c:.5+rnd()*.35});if(i<(v.ob?70:0)&&q<.85){const w=2.4+rnd()*2.4;b2.push({x,z,y:hAt(x,z)-.3,w,h:w*1.25,k:9,f:rnd()<.5,c:.5+rnd()*.3})}}boards(TX.grass,t2,4,1,.3);if(b2.length)boards(TX.trees,b2,5,3,.04)}
+ if(D.reed){const t2=[];for(const p of C.ponds)for(let i=0;i<620;i++){const a=rnd()*6.283,r=bR(p,a)*(1+rnd()*.055),x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r*p.e,h=.55+rnd()*.8;t2.push({x,z,y:hAt(x,z)-.05,w:h*1.5,h,k:rnd()*4|0,f:rnd()<.5,c:.42+rnd()*.35})}boards(TX.grass,t2,4,1,.4)}
  C.near=null;
  // 水邊岩石
- const rk=[];const addR=(x,z,s,y)=>rk.push({x,z,y,s,r:rnd()*6.28,sy:.8+rnd()*.5,c:.85+rnd()*.35});
- for(const p of C.ponds)for(let i=0,n=p.r*2.2;i<n;i++){const a=rnd()*6.283,r=bR(p,a)*(.955+rnd()*.075),x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r*p.e;if(bQ(C.G,x,z)<1.2)continue;const s=.22+rnd()*rnd()*1.25;addR(x,z,s,p.y-.12+s*.12)}
+ const rk=[],sp=[];const addR=(x,z,s,y)=>rk.push({x,z,y,s,r:rnd()*6.28,sy:.8+rnd()*.5,c:(.85+rnd()*.35)*(D.dark?.5:1)});
+ for(const p of C.ponds)for(let i=0,n=p.r*(D.reed?.25:D.dark?4.2:2.2);i<n;i++){const a=rnd()*6.283,r=bR(p,a)*(.955+rnd()*.075),x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r*p.e;if(bQ(C.G,x,z)<1.2||C.ponds.some(o=>o!=p&&bQ(o,x,z)<.94))continue;const s=.22+rnd()*rnd()*1.25;addR(x,z,s,p.y-.12+s*.12)}
+ for(const v of C.isls){const n=v.kind=='dune'?190:46;for(let i=0;i<n;i++){const a=i/n*6.283+rnd()*.05,r=bR(v,a)*(.97+rnd()*.16),x=v.x+Math.cos(a)*r,z=v.z+Math.sin(a)*r*v.e;addR(x,z,.3+rnd()*.5,v.y+rnd()*.25)}
+  if(v.kind=='stone')for(const [a,b,q,h] of[[0,0,1.5,2.7],[-2,.6,1.25,2.1],[2,-.3,1.3,2.3],[-3.9,-.4,1,1.5],[3.8,.6,1.05,1.7],[.9,1.6,.95,1.5],[-1.1,-1.6,1.1,2.4],[5.2,-.3,.75,1.1],[-5.2,.4,.7,1]])sp.push({x:v.x+a,z:v.z+b,y:hAt(v.x+a,v.z+b)+q*h*.62,s:q,sy:h*.82,r:a*2.3+b,c:1.7})}
  if(D.island)for(let i=0;i<64;i++){const a=i/64*6.283+rnd()*.07;for(let q=1.16;q<1.7;q+=.02){const r=bR(C.G,a)*q,x=C.G.x+Math.cos(a)*r,z=C.G.z+Math.sin(a)*r*C.G.e;if(hAt(x,z)<C.ponds[0].y+.05){addR(x,z,.3+rnd()*.55,C.ponds[0].y-.05);break}}}
  if(D.coast&&D.coast[0]!='F')for(let i=0;i<260;i++){const s=-30+rnd()*(L+80),e=D.coast[0]=='L'?-1:1;let u=D.coast[1]-28;while(u<175&&hAt(cx(s)+e*u,-s)>D.coast[2]+.3)u+=1.5;const x=cx(s)+e*(u+rnd()*5-1);if(u<174)addR(x,-s,.5+rnd()*rnd()*2.6,D.coast[2]+.1)}
- for(let k=0;k<3;k++)inst(rockG[k],rk.filter((_,i)=>i%3==k),rockMat());
+ for(let k=0;k<3;k++)inst(rockG[k],rk.filter((_,i)=>i%3==k),rockMat());for(let k=0;k<2;k++)inst(spireG[k],sp.filter((_,i)=>i%2==k),rockMat());
  // 地面貼圖
  const cv=document.createElement('canvas'),TW=1024,TH=2048,zl=(C.nz-1)*GS;cv.width=TW;cv.height=TH;const g=cv.getContext('2d'),wm=()=>g.setTransform(TW/XW,0,0,TH/zl,-X0*TW/XW,-C.z0*TH/zl);wm();
- const lk=D.links,ro=lk?'#93914f':'#62803a';g.fillStyle=ro;g.fillRect(X0,C.z0,XW,zl);
- for(let i=0;i<1500;i++){const x=X0+rnd()*XW,z=C.z0+rnd()*zl,r=3+rnd()*13;g.fillStyle=rnd()<.5?(lk?'#b8a96420':'#3f5f2a22'):(lk?'#75824420':'#86984a1c');g.beginPath();g.ellipse(x,z,r,r*.6,rnd()*3,0,7);g.fill()}
+ const lk=D.links,gd=D.gold,ro=lk?'#93914f':gd?'#9a9350':'#62803a';g.fillStyle=ro;g.fillRect(X0,C.z0,XW,zl);
+ for(let i=0;i<1500;i++){const x=X0+rnd()*XW,z=C.z0+rnd()*zl,r=3+rnd()*13;g.fillStyle=rnd()<.5?(lk||gd?'#b8a96428':'#3f5f2a22'):(lk||gd?'#75824428':'#86984a1c');g.beginPath();g.ellipse(x,z,r,r*.6,rnd()*3,0,7);g.fill()}
  const poly=(b,k)=>{g.beginPath();for(let i=0;i<=48;i++){const a=i/48*2*PI,r=bR(b,a)*k,x=b.x+Math.cos(a)*r,z=b.z+Math.sin(a)*r*b.e;i?g.lineTo(x,z):g.moveTo(x,z)}g.closePath()};
  const fw=e=>{g.beginPath();const a=C.f0,b=C.f1,n=90;for(let i=0;i<=n;i++){const s=mix(a,b,i/n);g[i?'lineTo':'moveTo'](cx(s)-half(s)-e,-s)}for(let i=n;i>=0;i--){const s=mix(a,b,i/n);g.lineTo(cx(s)+half(s)+e,-s)}g.closePath()};
  const strip=(a,b,wd,ang,B)=>{g.save();g.clip();g.fillStyle=a;g.fillRect(X0,C.z0,XW,zl);g.translate(B.x,B.z);g.rotate(ang);g.fillStyle=b;for(let i=-60;i<60;i++)g.fillRect(-320,i*wd*2,640,wd);g.restore()};
- if(C.f1){if(D.dens>.4){g.save();g.filter='blur(5px)';g.fillStyle='#2f4420';g.fillRect(X0,C.z0,XW,zl);g.globalCompositeOperation='source-over';g.restore();g.save();g.filter='blur(6px)';g.strokeStyle=g.fillStyle=ro;g.lineWidth=2*C.w+30;g.lineJoin='round';g.beginPath();for(let q=-24;q<=L+14;q+=6)g.lineTo(cx(q),-q);g.stroke();poly(C.G,2);g.fill();for(const b of C.bunks){poly(b,1.7);g.fill()}for(const b of C.ponds){poly(b,1.2);g.fill()}g.restore()}fw(2.6);g.fillStyle=lk?'#8b9a4c':'#6f8f3e';g.fill();fw(0);strip(lk?'#95a552':'#86a548',lk?'#8a9b4b':'#79983f',5.5,.5,{x:0,z:-L/2})}
+ if(C.f1){if(D.dens>.4){g.save();g.filter='blur(5px)';g.fillStyle='#2f4420';g.fillRect(X0,C.z0,XW,zl);g.globalCompositeOperation='source-over';g.restore();g.save();g.filter='blur(6px)';g.strokeStyle=g.fillStyle=ro;g.lineWidth=2*C.w+30;g.lineJoin='round';g.beginPath();for(let q=-24;q<=L+14;q+=6)g.lineTo(cx(q),-q);g.stroke();poly(C.G,2);g.fill();for(const b of C.bunks){poly(b,1.7);g.fill()}for(const b of C.ponds){poly(b,1.2);g.fill()}g.restore()}if(D.cp){const [o,c]=D.cp,ln=(w,k)=>{g.lineWidth=w;g.strokeStyle=k;g.lineCap='round';g.beginPath();for(let q=-16;q<=L+18;q+=5){const x=cx(q)+o+Math.sin(q*.031+id)*3.2;g[q>-16?'lineTo':'moveTo'](x,-q)}g.stroke()};if(!C.ponds.some(p=>{for(let q=0;q<L;q+=6)if(bQ(p,cx(q)+o+Math.sin(q*.031+id)*3.2,-q)<1.08)return 1})){ln(3.5,'#4c5a2c70');ln(2.6,c)}}
+ fw(2.6);g.fillStyle=gd?'#8c9448':lk?'#8b9a4c':'#6f8f3e';g.fill();fw(0);strip(lk?'#95a552':gd?'#98a552':'#86a548',lk?'#8a9b4b':gd?'#8a984a':'#79983f',5.5,.5,{x:0,z:-L/2})}
  if(!D.island||1){g.beginPath();g.roundRect?g.roundRect(-4.5,-5.5,9,11,1):g.rect(-4.5,-5.5,9,11);strip('#8cab4c','#82a245',1.2,0,{x:0,z:0});g.beginPath();g.rect(C.tx-4,-C.tf-4.5,8,9);strip('#8cab4c','#82a245',1.2,0,{x:C.tx,z:-C.tf})}
  for(const v of C.guls){g.save();g.filter='blur(5px)';for(const [q,c] of[[1,'#3b5525'],[.82,'#2a3f1b'],[.55,'#1c2c13']]){poly(v,q);g.fillStyle=c;g.fill()}g.restore()}
  poly(C.G,1.14);g.fillStyle='#7c9c42';g.fill();poly(C.G,1);strip('#9bb95c','#92b154',1.1,.3,C.G);
- for(const b of C.bunks){poly(b,1.06);g.fillStyle='#5a7434';g.fill();poly(b,1);g.fillStyle='#dccfae';g.fill();g.save();g.clip();g.translate(U.sd.value.x*-.6,U.sd.value.z*-.6);poly(b,1);g.lineWidth=1.4;g.strokeStyle='#9c8a6488';g.stroke();g.restore()}
+ for(const v of C.isls){poly(v,1.04);g.fillStyle=v.kind=='dune'?'#b3a45e':'#8b9a58';g.fill()}
+ for(const b of C.bunks){poly(b,1.06);g.fillStyle=gd?'#7f7c40':'#5a7434';g.fill()}for(const b of C.bunks){poly(b,1);g.fillStyle='#dccfae';g.fill();g.save();g.clip();g.translate(U.sd.value.x*-.6,U.sd.value.z*-.6);poly(b,1);g.lineWidth=1.4;g.strokeStyle='#9c8a6488';g.stroke();g.restore()}
  for(const p of C.ponds){poly(p,1.04);g.lineWidth=2.4;g.strokeStyle='#75694ecc';g.stroke()}
  const K=SKY[D.sky],sd=new T.Vector3(...K[4]).normalize();U.sd.value.copy(sd);
  const len=D.sky=='night'?.35:Math.min(1.5,1/sd.y*.8),dx=-sd.x*len,dz=-sd.z*len;g.fillStyle=D.sky=='night'?'#0a141a55':'#10201650';for(const t of C.trees){for(let i=0;i<4;i++){g.beginPath();g.ellipse(t.x+dx*t.th*(.55+hs(i,t.x|0)*.5)+(hs(t.z|0,i)-.5)*t.r*1.3,t.z+dz*t.th*(.55+hs(i,t.z|0)*.5)+(hs(i+9,t.z|0)-.5)*t.r*1.3,t.r*.62,t.r*.5,i,0,7);g.fill()}if(0)g.fill();g.beginPath();g.ellipse(t.x,t.z,t.r*.8,t.r*.8,0,0,7);g.fill()}
@@ -535,16 +573,21 @@ function build(id){
  #include <encodings_fragment>
  }`})),M=new T.Mesh(g,m);M.frustumCulled=false;M.renderOrder=3;M.layers.set(1);W.add(M)}
  // 夜間照明
- C.lamps=[];if(nt)for(let s=-6;s<L+40;s+=62)for(const e of[-1,1]){const x=cx(s)+e*(C.w+15),z=-s,y=hAt(x,z);if(surf(x,z)=='water')continue;const po=new T.Mesh(keep(new T.CylinderGeometry(.14,.24,17,6)),lam('#7f8d96'));po.position.set(x,y+8.5,z);const hd=new T.Mesh(keep(new T.BoxGeometry(2.6,1.1,.3)),new T.MeshBasicMaterial({color:'#fffbe0',fog:false}));hd.position.set(x,y+17,z);hd.lookAt(cx(s),y,z);const gl=new T.Sprite(new T.SpriteMaterial({map:glow,color:'#dfeaff',blending:T.AdditiveBlending,depthWrite:false,fog:false,opacity:.75}));gl.position.copy(hd.position);gl.scale.set(15,15,1);W.add(po,hd,gl)}
+ C.lamps=[];if(nt||D.pole)for(let s=-6;s<L+40;s+=62)for(const e of[-1,1]){const x=cx(s)+e*(C.w+15),z=-s,y=hAt(x,z);if(surf(x,z)=='water')continue;const po=new T.Mesh(keep(new T.CylinderGeometry(.14,.24,17,6)),lam('#7f8d96'));po.position.set(x,y+8.5,z);const hd=new T.Mesh(keep(new T.BoxGeometry(2.6,1.1,.3)),nt?new T.MeshBasicMaterial({color:'#fffbe0',fog:false}):lam('#d5dadb'));hd.position.set(x,y+17,z);hd.lookAt(cx(s),y,z);const gl=new T.Sprite(new T.SpriteMaterial({map:glow,color:'#dfeaff',blending:T.AdditiveBlending,depthWrite:false,fog:false,opacity:.75}));gl.position.copy(hd.position);gl.scale.set(15,15,1);W.add(po,hd);if(nt)W.add(gl)}
  // 界外樁與發球台標記
- const st=[];for(let s=0;s<=L+40;s+=22)for(const e of[-C.obL,C.obR])if(Math.abs(e)<100){const x=cx(s)+e,z=-s;if(Math.abs(x)<180&&surf(x,z)!='water')st.push({x,z,y:hAt(x,z)+.55,s:1,r:0,c:1})}inst(keep(new T.CylinderGeometry(.06,.06,1.3,6)),st,lam('#ffffff',{emissive:'#888888'}));
+ const st=[];if(D.obB)for(let u=-45;u<=45;u+=15){const x=cx(L)+u,z=-L-D.obB;st.push({x,z,y:hAt(x,z)+.55,s:1,r:0,c:1})}for(let s=0;s<=L+Math.min(40,C.obB);s+=22)for(const e of[-C.obL,C.obR])if(Math.abs(e)<100){const x=cx(s)+e,z=-s;if(Math.abs(x)<180&&surf(x,z)!='water')st.push({x,z,y:hAt(x,z)+.55,s:1,r:0,c:1})}inst(keep(new T.CylinderGeometry(.06,.06,1.3,6)),st,lam('#ffffff',{emissive:'#888888'}));
  if(C.pR){const q=[];for(let s=0;s<=L+30;s+=18){const x=cx(s)+C.pR,z=-s;if(surf(x,z)!='water')q.push({x,z,y:hAt(x,z)+.55,s:1,r:0,c:1})}inst(keep(new T.CylinderGeometry(.07,.07,1.3,6)),q,lam('#e02a1c',{emissive:'#5a0c06'}))}
  for(const [e,z,c] of[[-3,-.6,'#1f5fb8'],[3,-.6,'#1f5fb8'],[C.tx-2.7,-C.tf-.6,'#e5402a'],[C.tx+2.7,-C.tf-.6,'#e5402a']]){const m=new T.Mesh(keep(new T.SphereGeometry(.12,14,10)),lam(c));m.position.set(e,hAt(e,z)+.09,z);W.add(m)}
+ // 紅瓦白牆會館
+ if(D.club){const G=new T.Group,wl=lam('#efe9dd',nt?{emissive:'#4a4336'}:{}),rf=lam('#9c4433',{side:T.DoubleSide}),gs=nt?new T.MeshBasicMaterial({color:'#ffdf9e'}):lam('#4b6470'),bx=(w,h,d,x,y,z,m)=>{const b=new T.Mesh(keep(new T.BoxGeometry(w,h,d)),m);b.position.set(x,y,z);G.add(b)},hip=(w,d,h,x,y,z)=>{const g=keep(new T.BufferGeometry),a=w/2,b=d/2,c=Math.max(.5,a-b),P=[-a,0,b,a,0,b,c,h,0,-c,h,0,a,0,-b,-a,0,-b],I=[0,1,2,0,2,3,4,5,3,4,3,2,1,4,2,5,0,3];g.setAttribute('position',new T.Float32BufferAttribute(I.flatMap(i=>P.slice(i*3,i*3+3)),3));g.computeVertexNormals();const m=new T.Mesh(g,rf);m.position.set(x,y,z);G.add(m)};
+  bx(58,1.2,20,0,.1,0,lam('#a8a294'));bx(50,4,13,0,2.6,0,wl);bx(34,3.8,11,0,6.4,0,wl);for(const [e,w] of[[-21,12],[21,12]]){bx(w,7.4,15,e,4.2,0,wl);hip(w+3,18,3.4,e,7.9,0)}hip(38,15,4,0,8.3,0);for(let i=-6;i<=6;i++){bx(2.3,2.4,.2,i*2.7,2.7,6.6,gs);bx(2.3,2.2,.2,i*2.4,6.5,5.6,gs)}for(const e of[-24,-21,-18,18,21,24])for(const y of[2.6,5.8])bx(1.9,2,.2,e,y,7.6,gs);for(let i=-7;i<=7;i++)bx(.45,4,.45,i*2.7,2.6,8.6,wl);bx(42,.35,3,0,4.7,7.6,wl);
+  const x=cx(L)+D.club[1],z=-L-D.club[0];G.position.set(x,Math.max(hAt(x,z),C.G.y+1.5)-.3,z);W.add(G)}
  // 飛簷會館
  if(D.hall){const G=new T.Group,wl=lam('#f3e6d4'),rf=lam('#b5402c'),cl=lam('#8c2f22');const roof=(w,d,h)=>{const g=keep(new T.PlaneGeometry(1,1,24,12)),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)*2,v=p.getY(i)*2,m=Math.max(Math.abs(u),Math.abs(v)),c=Math.min(Math.abs(u),Math.abs(v));p.setXYZ(i,u*w/2,h*Math.pow(1-m,1.5)+c*c*c*m*h*.42,-v*d/2)}g.computeVertexNormals();return new T.Mesh(g,rf)};rf.side=T.DoubleSide;
   const bx=(w,h,d,x,y,z,m)=>{const b=new T.Mesh(keep(new T.BoxGeometry(w,h,d)),m);b.position.set(x,y,z);G.add(b)};bx(56,6,18,0,3,0,wl);bx(30,5,12,0,10.5,0,wl);for(let i=-6;i<=6;i++)bx(.9,6,.9,i*4.5,3,9.6,cl);for(let i=-5;i<=5;i++)bx(2.6,3,.2,i*4.5+0,3,9.1,lam('#35586a'));const a=roof(66,28,5.5),b=roof(39,20,7);a.position.y=6;b.position.y=13;G.add(a,b);const x=-34,z=-L-88;G.position.set(x,hAt(x,z)-.5,z);G.rotation.y=.25;W.add(G)}
  // 旗桿與洞杯
  const fl=new T.Group,po=new T.Mesh(keep(new T.CylinderGeometry(.018,.018,2.3,8)),lam('#fffbe8',{emissive:'#444444'}));po.position.y=1.15;const fg2=keep(new T.PlaneGeometry(.75,.48,8,3));fg2.translate(.375,0,0);const cl=new T.Mesh(fg2,lam('#e5402a',{side:T.DoubleSide,emissive:'#5a1208'}));cl.position.y=2.02;cl.rotation.y=-Math.atan2(C.W[1],C.W[0]);const cup=new T.Mesh(keep(new T.CircleGeometry(.075,24)),new T.MeshBasicMaterial({color:'#0b1a12'}));cup.rotation.x=-PI/2;cup.position.y=.012;const rim=new T.Mesh(keep(new T.RingGeometry(.075,.09,24)),new T.MeshBasicMaterial({color:'#ffffff'}));rim.rotation.x=-PI/2;rim.position.y=.013;fl.add(po,cl,cup,rim);fl.position.set(C.pin.x,C.pin.y,C.pin.z);W.add(fl);C.flag=fl;C.cloth=cl;C.pole=po;
+ C.big2=C.isls.some(v=>v.kind=='dune')?C.bunks[0]:null;if(C.big2){const f2=new T.Group,a=new T.Mesh(po.geometry,po.material),b=new T.Mesh(fg2,lam('#ffc83a',{side:T.DoubleSide,emissive:'#5a4208'}));a.position.y=1.15;b.position.y=2.02;b.rotation.y=cl.rotation.y;f2.add(a,b);f2.position.set(C.big2.x,hAt(C.big2.x,C.big2.z),C.big2.z);W.add(f2)}
  // 紅色 OK 圈，貼著果嶺起伏
  {const P=[],I=[],n=96;for(let i=0;i<=n;i++){const a=i/n*2*PI;for(const q of[-.03,.03]){const x=C.pin.x+Math.cos(a)*(1+q),z=C.pin.z+Math.sin(a)*(1+q);P.push(x,hAt(x,z)+.022,z)}if(i<n)I.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}const g=keep(new T.BufferGeometry);g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);const m=new T.Mesh(g,keep(new T.MeshBasicMaterial({color:'#e8231a',side:T.DoubleSide})));m.renderOrder=1;m.visible=okOn();C.okM=m;W.add(m)}
  // 果嶺坡度點
@@ -582,7 +625,7 @@ function step(b,dt,wx,wz,pv){b.t+=dt;
   b.vx+=(-KD*s*x+kl*s*(-b.rz*y)+b.sd*s*s*b.rx)*dt;b.vy+=(-9.81-KD*s*y+kl*s*(b.rz*x-b.rx*z))*dt;b.vz+=(-KD*s*z+kl*s*(b.rx*y)+b.sd*s*s*b.rz)*dt;
   b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
   if(!pv){hitTree(b,dt);const px=b.x-C.pin.x,pz=b.z-C.pin.z;if(!b.fl&&b.y<C.pin.y+2.3&&px*px+pz*pz<.02){b.fl=1;b.vx*=-.12;b.vz*=-.12;b.vy*=.4;snd('pole')}}
-  const h=hAt(b.x,b.z),wl=wLev(b.x,b.z);if(h>=wl&&!isPen(b.x,b.z))b.lx=b.x,b.lz=b.z;
+  const h=hAt(b.x,b.z),wl=wLev(b.x,b.z);if(h>=wl&&!isPen(b.x,b.z)&&!C.isls.some(v=>bQ(v,b.x,b.z)<1.2))b.lx=b.x,b.lz=b.z;
   if(h<wl&&b.y<wl)return'water';
   if(b.y<=h){const k=surf(b.x,b.z),[e,f]=BE[k],q=grad(b.x,b.z),nl=Math.hypot(q[0],1,q[1]),nx=-q[0]/nl,ny=1/nl,nz=-q[1]/nl,vn=b.vx*nx+b.vy*ny+b.vz*nz;b.y=h;if(!b.b0)b.b0=[b.x,b.z,k];
    if(vn<0){let tx=b.vx-vn*nx,ty=b.vy-vn*ny,tz=b.vz-vn*nz;const th=Math.hypot(tx,tz)||1,sb=(k=='green'||k=='fringe'?3.6:k=='fair'?1.4:0)*b.sp*Math.min(1,-vn/14),f2=(th*f-sb)/th;tx*=f2;ty*=f2;tz*=f2;const up=-vn*e;b.kl=0;b.sd=0;b.sp*=.25;
@@ -640,10 +683,10 @@ function breeze(dt){const n=noise(time*.17,3)*.7+noise(time*.55,8)*.3;gust+=(cla
 /* ───────── 遊戲狀態 ───────── */
 let store={best:{},easy:false};try{Object.assign(store,JSON.parse(localStorage.getItem('huandao9')||'{}'))}catch(e){}
 let V=null; // 對戰：{p:[兩位球友], t:輪到誰}
-const now=()=>V&&V.p[V.t],cpu=()=>!!(V&&V.p[V.t].ai),fem=()=>(V?V.p[V.t].who:store.who)=='f',RK=()=>(fem()?'roundF':'round')+(G.e==17?G.a?'B':'X':''),SK=()=>fem()?'stanceF':'stance',BT=()=>{const k=fem()?'bestF':'best';return store[k]=store[k]||{}};
+const now=()=>V&&V.p[V.t],cpu=()=>!!(V&&V.p[V.t].ai),fem=()=>(V?V.p[V.t].who:store.who)=='f',RK=()=>(fem()?'roundF':'round')+(G.e==26?'C':G.e==17?G.a?'B':'X':''),SK=()=>fem()?'stanceF':'stance',BT=()=>{const k=fem()?'bestF':'best';return store[k]=store[k]||{}};
 const okOn=()=>store.ok!=2; // 0 開（加一推）、1 開（不加）、2 關
 const save=()=>{try{localStorage.setItem('huandao9',JSON.stringify(store))}catch(e){}};
-const G={st:'menu',id:0,tour:false,a:0,e:8,sc:Array(18).fill(null),x:0,z:0,n:0,k:0,aim:0,sx:0,sy:0,lie:'tee',rg:10,b:null,cur:.12,pw:0,view:false,vt:0};
+const G={st:'menu',id:0,tour:false,a:0,e:8,sc:Array(H.length).fill(null),x:0,z:0,n:0,k:0,aim:0,sx:0,sy:0,lie:'tee',rg:10,b:null,cur:.12,pw:0,view:false,vt:0};
 const IMP=.12,mPos=p=>IMP+p*(1-IMP-.01);
 const dPin=()=>Math.hypot(C.pin.x-G.x,C.pin.z-G.z),dyPin=()=>C.pin.y-hAt(G.x,G.z);
 const cp=new T.Vector3,cl=new T.Vector3,tp=new T.Vector3,tl=new T.Vector3;
@@ -729,6 +772,7 @@ function fire(){if(!cpu())G.last={p:V?V.t:0,x:G.x,z:G.z,n:G.n,k:G.k,aim:G.aim,sx
  if(G.k==PUT)snd('putt');else{snd('hit',.5+G.pw*.5);if(!store.easy)say(G.err==0?'正中甜蜜點':Math.abs(G.err)<.35?(G.err>0?'略偏右':'略偏左'):(G.err>0?'右曲球':'左曲球'),'',.9)}C.pole.visible=C.cloth.visible=G.k!=PUT||dPin()>8;hud()}
 function settle(r){const b=G.b;b.done=1;G.st='rest';G.vt=0;
  if(r=='in'){snd('cup');b.x=C.pin.x;b.z=C.pin.z;ballM.visible=shad.visible=false;const s=G.n;if(s<=C.par)snd('good');say(par(s,C.par),`${s} 桿`,2.6);G.next=()=>finish(s);G.wait=2.6;return}
+ if(C.big2&&r!='ob'&&r!='water'&&bQ(C.big2,b.x,b.z)<1){const s=G.n;G.x=b.x;G.z=b.z;snd('cup');if(s<=C.par)snd('good');say(s==1?'一桿進洞！':'小島進洞！',`打進小島的大洞，${s} 桿，${par(s,C.par)}`,3);G.wait=3;G.next=()=>finish(s);return}
  if(r!='ob'&&r!='water'&&!isOB(b.x,b.z)&&isPen(b.x,b.z))r='pen';
  if(r=='water'||r=='pen'){if(r=='water')snd('water');G.n++;const dx=G.px-b.lx,dz=G.pz-b.lz,l=Math.hypot(dx,dz)||1;let x=b.lx,z=b.lz,i=0;do{x+=dx/l;z+=dz/l;i++}while(i<l-1&&['water','bunk'].includes(surf(x,z)));if(i>=l-1)x=G.px,z=G.pz;G.x=x;G.z=z;r=='pen'?say('進紅樁處罰區','罰一桿，在進入點附近拋球'):say('下水','罰一桿，在入水點附近拋球');G.wait=2.2}
  else if(r=='ob'||isOB(b.x,b.z)){G.n++;G.x=G.px;G.z=G.pz;say('OB 界外','罰一桿，原地重打');G.wait=2.2}
@@ -754,6 +798,7 @@ function toggleView(){if(G.st!='aim')return;G.view=!G.view;$('view').textContent
 function drawMini(){const c=$('mini'),x=c.getContext('2d'),pu=G.k==PUT&&G.st!='intro',L=C.L;let vx,vz,w,h;if(pu){w=44;h=60;vx=C.G.x-w/2;vz=C.G.z-h/2}else{const xs=C.path.map(p=>p[1]);w=Math.max(96,Math.max(...xs)-Math.min(...xs)+92);vx=(Math.max(...xs)+Math.min(...xs))/2-w/2;h=L+58;vz=-L-34}
  const H2=Math.round(clamp(192*h/w,200,innerHeight<620?330:470));if(c.height!=H2)c.height=H2;const s=Math.min(192/w,H2/h);vx-=(192/s-w)/2;w=192/s;h=H2/s;const kx=1024/XW,kz=2048/((C.nz-1)*GS);x.fillStyle='#3f7a37';x.fillRect(0,0,192,H2);x.drawImage(C.tex,(vx-X0)*kx,(vz-C.z0)*kz,w*kx,h*kz,0,0,192,H2);
  const P=(a,b)=>[(a-vx)*s,(b-vz)*s];x.fillStyle='#2f86a8';for(const p of C.ponds){x.beginPath();for(let i=0;i<=40;i++){const a=i/40*2*PI,r=bR(p,a)*.98,q=P(p.x+Math.cos(a)*r,p.z+Math.sin(a)*r*p.e);x.lineTo(...q)}x.fill()}
+ for(const v of C.isls){x.fillStyle=v.kind=='dune'?'#c4b268':'#cfd2c6';x.beginPath();for(let i=0;i<=24;i++){const a=i/24*2*PI,r=bR(v,a);x.lineTo(...P(v.x+Math.cos(a)*r,v.z+Math.sin(a)*r*v.e))}x.fill()}if(C.big2){const q=P(C.big2.x,C.big2.z);x.fillStyle='#fff';x.strokeStyle='#e5402a';x.lineWidth=2;x.beginPath();x.arc(q[0],q[1],6,0,7);x.fill();x.stroke()}
  if(C.island){x.drawImage(C.tex,0,0,1,1,0,0,1,1);x.fillStyle='#86c763';x.beginPath();for(let i=0;i<=40;i++){const a=i/40*2*PI,r=bR(C.G,a);x.lineTo(...P(C.G.x+Math.cos(a)*r,C.G.z+Math.sin(a)*r*C.G.e))}x.fill()}
  if(C.coast&&C.coast[0]!='F'){x.beginPath();const e=C.coast[0]=='L'?-1:1;for(let z=-L-40;z<30;z+=6){let o=C.coast[1]-30;while(o<200&&hAt(cx(-z)+e*o,z)>C.coast[2])o+=3;x.lineTo(...P(cx(-z)+e*o,z))}x.lineTo(e<0?-9:201,H2+9);x.lineTo(e<0?-9:201,-9);x.fill()}
  if(C.pR&&!pu){x.strokeStyle='#ff4a36';x.lineWidth=3;x.beginPath();for(let q=0;q<=L+20;q+=8)x.lineTo(...P(cx(q)+C.pR,-q));x.stroke()}
@@ -803,7 +848,7 @@ const clubBy=d=>{if(G.st!='aim'||cpu())return;const mn=G.lie=='tee'?0:1;G.k=clam
 for(const i of['sBall','sGrip']){const e=$(i);e.oninput=setStance;e.onpointerdown=showPose;e.onfocus=showPose;e.onpointerup=()=>setTimeout(()=>e.blur(),0)}$('pRec').onclick=()=>{if(store[SK()])delete store[SK()][G.k];save();poseT=4;place();hud()};
 addEventListener('keydown',e=>{if(e.target.type=='range'&&/^(Arrow|Home|End|Page)/.test(e.key))return;if(G.st=='menu'||G.st=='card')return;if(e.code=='Space'||e.code=='Enter'){if(e.target.closest?.('#exit,#view,#mute,#redo,#cL,#cR,#pRec,#kPick,#bag'))return;e.preventDefault();if(!e.repeat)press();return}if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key=='ArrowUp')clubBy(-1);if(e.key=='ArrowDown')clubBy(1);if(e.key=='v'||e.key=='V')toggleView();if((e.key=='r'||e.key=='R')&&!e.ctrlKey&&!e.metaKey)redo();keys[e.key]=1});addEventListener('keyup',e=>{delete keys[e.key]});addEventListener('blur',()=>keys={});
 const VS=()=>store.duel=store.duel||{a:'m',b:'f',ai:false},isVs=()=>store.mode=='vs';
-const setV=()=>{const d=VS();V=isVs()?{t:0,p:[['a',0],['b',d.ai]].map(([k,ai])=>({who:d[k],ai:!!ai,x:0,z:0,n:0,in:false,mul:0,sc:Array(18).fill(null)}))}:null};
+const setV=()=>{const d=VS();V=isVs()?{t:0,p:[['a',0],['b',d.ai]].map(([k,ai])=>({who:d[k],ai:!!ai,x:0,z:0,n:0,in:false,mul:0,sc:Array(H.length).fill(null)}))}:null};
 function modeUI(){const v=isVs(),d=VS();$('mSolo').setAttribute('aria-pressed',!v);$('mVs').setAttribute('aria-pressed',v);$('who').hidden=v;$('duel').hidden=$('bFoe').hidden=!v;$('bFoe').textContent='對手：'+(d.ai?'電腦':'朋友');for(const [i,k,t]of[['dA','a','球友一'],['dB','b',d.ai?'電腦':'球友二']]){const b=$(i),f=d[k]=='f',m=b.querySelector('img');m.className=f?'pf':'pm';m.src=f?ASSET.ladyfront:ASSET.front;b.querySelector('b').textContent=t;b.querySelector('small').textContent=f?'女，紅 tee':'男，藍 tee';b.title='點一下換人';b.setAttribute('aria-label',`${t}，${f?'女，紅 tee':'男，藍 tee'}，點一下換人`)}meta()}
 $('mSolo').onclick=()=>{wake();store.mode='solo';save();modeUI()};$('mVs').onclick=()=>{wake();store.mode='vs';save();modeUI()};$('bFoe').onclick=()=>{VS().ai=!VS().ai;save();modeUI()};for(const [i,k]of[['dA','a'],['dB','b']])$(i).onclick=()=>{wake();const d=VS();d[k]=d[k]=='f'?'m':'f';save();modeUI()};
 const go=(a,e)=>{wake();setV();G.tour=true;G.a=a;G.e=e;G.sc.fill(null);startHole(a)};$('bTour').onclick=()=>go(nine*9,nine*9+8);$('b18').onclick=()=>go(0,17);$('bOne').onclick=()=>{wake();setV();G.tour=false;startHole(G.id)};
@@ -819,11 +864,11 @@ const mode=()=>$('bMode').textContent='難度：'+(store.easy?'輕鬆':'標準')
  $('map').innerHTML=`<path class="isle" d="${d}"/>${mt}`+H.map((h,i)=>{const x=X(h.ll[0]),y=Y(h.ll[1]),[a,b,s]=h.lb;return`<g class="pin" role="button" tabindex="0" aria-label="${h.n}"><line class="lead" x1="${x}" y1="${y}" x2="${a}" y2="${b}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#e5402a" stroke="#fff"/><rect x="${s=='r'?a-16:a-70}" y="${b-20}" width="88" height="40" fill="transparent"/><circle class="disc" cx="${a}" cy="${b}" r="13"/><text class="no" x="${a}" y="${b+5.5}">${i+1}</text><text class="nm" x="${s=='r'?a+18:a-18}" y="${b+5}" text-anchor="${s=='r'?'start':'end'}">${h.nk}</text></g>`}).join('');
  document.querySelectorAll('#map .pin').forEach((p,i)=>{p.onclick=()=>select(i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();select(i)}}})}
 {const q=matchMedia('(max-width:760px)'),f=()=>{$('map').setAttribute('viewBox',q.matches?'28 -10 346 570':'0 0 440 560');$('map').setAttribute('preserveAspectRatio',q.matches?'xMidYMin':'xMidYMid')};q.onchange=f;f()}
-let nine=0;const setNine=(k,sel)=>{nine=k;$('n0').setAttribute('aria-pressed',!k);$('n1').setAttribute('aria-pressed',!!k);$('bTour').textContent=(k?'後':'前')+'九洞開球';document.querySelectorAll('#map .pin').forEach((p,i)=>p.classList.toggle('off',(i/9|0)!=k));if(sel)select(k*9)};$('n0').onclick=()=>setNine(0,1);$('n1').onclick=()=>setNine(1,1);
+let nine=0;const setNine=(k,sel)=>{nine=k;for(let i=0;i<3;i++)$('n'+i).setAttribute('aria-pressed',i==k);$('bTour').textContent=['前','後','精選'][k]+(k==2&&innerWidth<=520?'開球':'九洞開球');document.querySelectorAll('#map .pin').forEach((p,i)=>p.classList.toggle('off',(i/9|0)!=k));if(sel)select(k*9)};$('n0').onclick=()=>setNine(0,1);$('n1').onclick=()=>setNine(1,1);$('n2').onclick=()=>setNine(2,1);
 /* 啟動與更新保留進度 */
 function dress(){CL=fem()?CLF:CLM;for(const o of[man,manS])o.material.uniforms.map.value=fem()?TX.lady:TX.man;$('hero').src=fem()?ASSET.ladyfront:ASSET.front;$('whoM').setAttribute('aria-pressed',!fem());$('whoF').setAttribute('aria-pressed',fem())}
 for(const [i,w]of[['whoM','m'],['whoF','f']])$(i).onclick=()=>{wake();if(store.who==w||w=='m'&&!fem())return;store.who=w;save();dress();meta()};
-const boot=async d=>{try{await loadTex()}catch(e){$('load').textContent='圖片載入失敗，請重新整理頁面';return}$('pM').src=ASSET.front;$('pF').src=ASSET.ladyfront;dress();d=d||{};if(d.e){G.a=d.a;G.e=d.e}if(d.sc&&d.sc.length<18)d.sc=[...d.sc,...Array(18-d.sc.length).fill(null)];if(d.playing&&d.V){const sv=JSON.parse(JSON.stringify(d.V));V=JSON.parse(JSON.stringify(sv));G.id=d.id;G.tour=d.tour;startHole(d.id);if(sv.p.some(p=>p.n)){V=sv;load(sv.t);if(now().in)load(1-sv.t);ready()}}else if(d.playing){G.id=d.id;G.tour=d.tour;G.sc=d.sc;startHole(d.id);if(d.n){G.x=d.x;G.z=d.z;G.n=d.n;ready()}}else select(d.id||0);modeUI();$('load').hidden=true;requestAnimationFrame(tick)};
+const boot=async d=>{try{await loadTex()}catch(e){$('load').textContent='圖片載入失敗，請重新整理頁面';return}$('pM').src=ASSET.front;$('pF').src=ASSET.ladyfront;dress();d=d||{};if(d.e){G.a=d.a;G.e=d.e}if(d.sc&&d.sc.length<H.length)d.sc=[...d.sc,...Array(H.length-d.sc.length).fill(null)];if(d.playing&&d.V){const sv=JSON.parse(JSON.stringify(d.V));V=JSON.parse(JSON.stringify(sv));G.id=d.id;G.tour=d.tour;startHole(d.id);if(sv.p.some(p=>p.n)){V=sv;load(sv.t);if(now().in)load(1-sv.t);ready()}}else if(d.playing){G.id=d.id;G.tour=d.tour;G.sc=d.sc;startHole(d.id);if(d.n){G.x=d.x;G.z=d.z;G.n=d.n;ready()}}else select(d.id||0);modeUI();$('load').hidden=true;requestAnimationFrame(tick)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({V:V&&(['menu','card','intro'].includes(G.st)||stash(),V),id:G.id,tour:G.tour,a:G.a,e:G.e,sc:G.sc,x:G.x,z:G.z,n:G.n,playing:!['menu','card'].includes(G.st)}));hot?.ready?hot.ready(boot):boot(hot?.data);
 window.golf={isPen,isOB,hAt,grainOn,grainLine,okOn,get air(){return[AIR,TV,AF]},flat,get V(){return V},setV,modeUI,think,maxP,lieF,redo,fire,shape,effect,store,stance,showPose,setStance,poseTest:pose,get gust(){return gust},U,get AM(){return AM},get AC(){return AC},R,sc,cam,mirror,G,get CL(){return CL},dress,H,get C(){return C},advance,press,hit,launch,step,surf,startHole,ready,place,hud,select,toMenu,dPin};
 }
