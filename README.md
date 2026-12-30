@@ -8,6 +8,10 @@
 
 **日本語版（日文版）: <https://hh81776.github.io/huandao-golf/ja/>**
 
+**Versi Bahasa Indonesia（印尼文版）: <https://hh81776.github.io/huandao-golf/id/>**
+
+**Bản tiếng Việt（越南文版）: <https://hh81776.github.io/huandao-golf/vi/>**
+
 統帥四洞：第 1、2、6 洞和舊第 5 洞（代表洞）。第 1 洞形狀依衛星空照量得，第 2、6 洞依球道攻略影片。舊第 5 洞依文字介紹。
 
 精選九洞：美麗華西 9、14，東華 7、12，棕梠湖 14、12，大崗山 14、16、夜間 19。
@@ -33,6 +37,8 @@
 | `index.html` | 遊戲主程式 |
 | `th/index.html` | 泰文版（圖片與中文版共用） |
 | `ja/index.html` | 日文版（圖片與中文版共用） |
+| `id/index.html` | 印尼文版（圖片與中文版共用） |
+| `vi/index.html` | 越南文版（圖片與中文版共用） |
 | `assets.js` | 人物、樹木、草地等圖片 |
 
 使用 three.js 0.147 和 Google Fonts，皆由網路載入。

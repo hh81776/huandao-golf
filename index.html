@@ -87,7 +87,7 @@ img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
  <div id="duel" hidden><button id="dA"><span><img alt=""></span><b></b><small></small></button><i>對</i><button id="dB"><span><img alt=""></span><b></b><small></small></button></div>
  <div id="who" role="group" aria-label="選擇球友"><button id="whoM"><span><img id="pM" class="pm" alt=""></span><b>男球友</b><small>藍 tee</small></button><button id="whoF"><span><img id="pF" class="pf" alt=""></span><b>女球友</b><small>紅 tee</small></button></div>
  <div id="sky"><label for="sTod">天色<select id="sTod"></select></label><label for="sTemp"><span>溫度 <b id="tTemp"></b></span><input type="range" id="sTemp" min="5" max="38" step="1"></label></div>
- <div class="btns"><button class="go" id="bTour">前九洞開球</button><button class="go" id="b18">十八洞開球</button><button id="bOne">只打這洞</button><button id="bMode"></button><button id="bOk" title="OK 圈：球停進紅圈就結束這洞"></button><button id="bStp" title="果嶺速度 Stimp，數字越大越快"></button><button id="bFoe" hidden></button><a class="lang" href="ja/" lang="ja">日本語</a><a class="lang" href="th/" lang="th">ภาษาไทย</a></div>
+ <div class="btns"><button class="go" id="bTour">前九洞開球</button><button class="go" id="b18">十八洞開球</button><button id="bOne">只打這洞</button><button id="bMode"></button><button id="bOk" title="OK 圈：球停進紅圈就結束這洞"></button><button id="bStp" title="果嶺速度 Stimp，數字越大越快"></button><button id="bFoe" hidden></button><select class="lang" aria-label="Language" autocomplete="off" data-c="0" onchange="const v=this.value;this.selectedIndex=+this.dataset.c;location.href=v"><option value="./" lang="zh-Hant" selected>中文</option><option value="./ja/" lang="ja">日本語</option><option value="./th/" lang="th">ภาษาไทย</option><option value="./id/" lang="id">Bahasa Indonesia</option><option value="./vi/" lang="vi">Tiếng Việt</option></select></div>
 </section>
 
 <style>
@@ -207,7 +207,7 @@ input[type=range]:focus-visible{outline:3px solid var(--sun);border-radius:8px}
 <style>
 @media(max-width:620px) and (min-height:561px){#setup.off{display:none}#stat{gap:2px 12px}#deck{gap:8px}}
 </style>
-<style>#card .btns .lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid #c6dbe3;color:var(--ink);background:#fff;font-weight:700;text-decoration:none;white-space:nowrap}@media(max-width:760px) and (min-height:561px){#card .btns .lang{padding:0;font-size:13px}}@media(max-height:560px){#card .btns .lang{min-height:40px;padding:0 9px;font-size:14px;flex:1 1 auto}}</style>
+<style>#card .btns .lang{font:700 15px inherit;font-family:inherit;min-height:44px;padding:0 8px;cursor:pointer;border-radius:8px;border:2px solid #c6dbe3;color:var(--ink);background:#fff;font-weight:700;text-decoration:none;white-space:nowrap}@media(max-width:760px) and (min-height:561px){#card .btns .lang{padding:0 6px;font-size:14px;grid-column:1/-1;width:100%}}@media(max-height:560px){#card .btns .lang{min-height:40px;padding:0 6px;font-size:13px;flex:1 1 90px;width:90px;min-width:0}}</style>
 
 
 
