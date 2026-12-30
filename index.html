@@ -129,7 +129,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:line
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 1px 3px #0005}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--red)}
 input[type=range]:focus-visible{outline:3px solid var(--sun);border-radius:8px}
-#pose{right:140px;top:14px;width:min(350px,calc(100% - 28px));overflow:hidden;pointer-events:auto}
+#pose{right:140px;top:14px;width:min(350px,calc(100% - 28px),max(230px,calc((100vh - 330px)*.86)));overflow:hidden;pointer-events:auto}
 #pose svg{display:block;width:100%}#pTxt{display:flex;flex-wrap:wrap;gap:2px 14px;padding:8px 12px 4px;font-size:14px}#pTxt b{font:700 19px/1.1 var(--num)}
 #pose button{margin:4px 12px 12px;width:calc(100% - 24px)}
 @media(max-width:620px){#pose{right:auto;left:10px;width:min(262px,calc(100% - 122px))}#pTxt{font-size:13px}#setup{gap:12px}}
@@ -201,6 +201,14 @@ input[type=range]:focus-visible{outline:3px solid var(--sun);border-radius:8px}
  #msg{top:24%;font-size:28px}#msg small{font-size:15px}
 }
 </style>
+<style>
+@media(max-height:560px){#pose{right:120px;top:10px;width:min(400px,calc(100% - 330px));display:grid;grid-template-columns:1fr 1fr;align-items:start}#pose[hidden]{display:none}#pSvg{grid-row:1/4;max-height:calc(100vh - 175px)}#pTxt{padding:4px 8px;font-size:13px;gap:0 10px}#pose button{margin:2px 8px 6px;width:calc(100% - 16px);min-height:36px;font-size:14px;padding:0}}
+</style>
+<style>
+@media(max-width:620px) and (min-height:561px){#setup.off{display:none}#stat{gap:2px 12px}#deck{gap:8px}}
+</style>
+
+
 
 <section id="hud" hidden>
  <div class="box" id="info"><strong id="iName"></strong><span id="iHole"></span><span id="iScore"></span><span id="iVs" hidden></span></div>
@@ -597,7 +605,12 @@ function build(id){
  // 紅色 OK 圈，貼著果嶺起伏
  {const P=[],I=[],n=96;for(let i=0;i<=n;i++){const a=i/n*2*PI;for(const q of[-.03,.03]){const x=C.pin.x+Math.cos(a)*(1+q),z=C.pin.z+Math.sin(a)*(1+q);P.push(x,hAt(x,z)+.022,z)}if(i<n)I.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}const g=keep(new T.BufferGeometry);g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);const m=new T.Mesh(g,keep(new T.MeshBasicMaterial({color:'#e8231a',side:T.DoubleSide})));m.renderOrder=1;m.visible=okOn();C.okM=m;W.add(m)}
  // 果嶺坡度點
- const ds=[];for(let x=-C.G.r*1.2;x<C.G.r*1.2;x+=1.3)for(let z=-C.G.r*1.4;z<C.G.r*1.4;z+=1.3){const X=C.G.x+x,Z=C.G.z+z;if(bQ(C.G,X,Z)<.97){const q=grad(X,Z);ds.push([X,Z,q[0],q[1]])}}C.dots=ds;const dg=keep(new T.BufferGeometry);dg.setAttribute('position',new T.BufferAttribute(new Float32Array(ds.length*3),3));C.dp=new T.Points(dg,keep(new T.PointsMaterial({color:'#ffffff',size:.09,transparent:true,opacity:.9})));C.dp.frustumCulled=false;C.dp.visible=false;W.add(C.dp);
+ const ds=[];for(let x=-C.G.r*1.2;x<C.G.r*1.2;x+=1.3)for(let z=-C.G.r*1.4;z<C.G.r*1.4;z+=1.3){const X=C.G.x+x,Z=C.G.z+z;if(bQ(C.G,X,Z)<.97){const q=grad(X,Z);ds.push([X,Z,q[0],q[1]])}}C.dots=ds;
+ {const P=[],K=[],A=[],g=2.3;for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){const x=C.G.x+i*g,z=C.G.z+j*g;if(bQ(C.G,x,z)>.93)continue;let gx=0,gz=0;for(const [a,b] of[[0,0],[.7,0],[-.7,0],[0,.7],[0,-.7]]){const q=grad(x+a,z+b);gx+=q[0]/5;gz+=q[1]/5}const m=Math.hypot(gx,gz);A.push({x,z,m,e:(i+j)%2==0,gx,gz});if(m<.004||Math.hypot(x-C.pin.x,z-C.pin.z)<.6)continue;
+   const ux=-gx/m,uz=-gz/m,l=clamp(.45+m*14,.5,1.15),c=col(SLC(m)),v=(f,w)=>{const X=x+ux*f*l-uz*w,Z=z+uz*f*l+ux*w;P.push(X,hAt(X,Z)+.028,Z);K.push(c.r,c.g,c.b)};
+   v(.5,0);v(.08,.19);v(.08,-.19);v(.1,.055);v(-.5,.055);v(-.5,-.055);v(.1,.055);v(-.5,-.055);v(.1,-.055)}
+  const G2=keep(new T.BufferGeometry);G2.setAttribute('position',new T.Float32BufferAttribute(P,3));G2.setAttribute('color',new T.Float32BufferAttribute(K,3));const m=new T.Mesh(G2,keep(new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.9,fog:false})));m.frustumCulled=false;m.renderOrder=1;C.sl=new T.Group;C.sl.add(m);C.sl.visible=false;C.sa=A;C.st2=new T.Group;C.sl.add(C.st2);W.add(C.sl)}
+const dg=keep(new T.BufferGeometry);dg.setAttribute('position',new T.BufferAttribute(new Float32Array(ds.length*3),3));C.dp=new T.Points(dg,keep(new T.PointsMaterial({color:'#ffffff',size:.09,transparent:true,opacity:.9})));C.dp.frustumCulled=false;C.dp.visible=false;W.add(C.dp);
 }
 const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.2,'#ffffff70');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
 
@@ -626,6 +639,8 @@ const K0=.5*1.225*PI*.02135**2/.04593,aero=(w,s,t,k=AIR)=>{const S=w*Math.exp(-t
 let AIR=1,TV=1,AF=1;
 const rho=(T0,h)=>{const K=T0+273.15,pv=610.94*Math.exp(17.625*T0/(T0+243.04))*h;return(101325-pv)/(287.05*K)+pv/(461.5*K)};
 function setAir(){AIR=rho(C.temp,C.hum/100)/rho(25,.7);TV=1+(C.temp-25)*.0006;const c=CLM[6];AF=flat(c.v*TV,c.a,c.w).x/c.c}
+// 落地：倒旋會煞住球。切滾球（球靠後、握把往前壓）倒旋少，保留的前進速度多；桿面越直滾越遠
+function keep(k,th,vn,b,f){const g=k=='green'||k=='fringe';return(th*(f+(g?b.ch||0:k=='fair'?-.17*(b.cf||0):0))-(g?3.6:k=='fair'?1.4:0)*b.sp*Math.min(1,vn/14))/th}
 function step(b,dt,wx,wz,pv){b.t+=dt;
  if(b.m=='fly'){const gy=hAt(b.x,b.z),wf=clamp(.55+(b.y-gy)/45,.55,1.15),x=b.vx-wx*wf,y=b.vy,z=b.vz-wz*wf,s=Math.hypot(x,y,z),[KD,kl]=aero(b.kl?b.w:0,s,b.t);
   b.vx+=(-KD*s*x+kl*s*(-b.rz*y)+b.sd*s*s*b.rx)*dt;b.vy+=(-9.81-KD*s*y+kl*s*(b.rz*x-b.rx*z))*dt;b.vz+=(-KD*s*z+kl*s*(b.rx*y)+b.sd*s*s*b.rz)*dt;
@@ -634,9 +649,9 @@ function step(b,dt,wx,wz,pv){b.t+=dt;
   const h=hAt(b.x,b.z),wl=wLev(b.x,b.z);if(h>=wl&&!isPen(b.x,b.z)&&!C.isls.some(v=>bQ(v,b.x,b.z)<1.2))b.lx=b.x,b.lz=b.z;
   if(h<wl&&b.y<wl)return'water';
   if(b.y<=h){const k=surf(b.x,b.z),[e,f]=BE[k],q=grad(b.x,b.z),nl=Math.hypot(q[0],1,q[1]),nx=-q[0]/nl,ny=1/nl,nz=-q[1]/nl,vn=b.vx*nx+b.vy*ny+b.vz*nz;b.y=h;if(!b.b0)b.b0=[b.x,b.z,k];
-   if(vn<0){let tx=b.vx-vn*nx,ty=b.vy-vn*ny,tz=b.vz-vn*nz;const th=Math.hypot(tx,tz)||1,sb=(k=='green'||k=='fringe'?3.6:k=='fair'?1.4:0)*b.sp*Math.min(1,-vn/14),f2=(th*f-sb)/th;tx*=f2;ty*=f2;tz*=f2;const up=-vn*e;b.kl=0;b.sd=0;b.sp*=.25;
+   if(vn<0){let tx=b.vx-vn*nx,ty=b.vy-vn*ny,tz=b.vz-vn*nz;const th=Math.hypot(tx,tz)||1,f2=keep(k,th,-vn,b,f);tx*=f2;ty*=f2;tz*=f2;const up=-vn*e;b.kl=0;b.sd=0;b.sp*=.25;
     if(!pv&&-vn>1.2)snd(k=='bunk'?'sand':'land',Math.min(1,-vn/14));
-    if(up<.75){b.m='roll';b.vx=tx;b.vz=tz;b.vy=0}else{b.vx=tx+up*nx;b.vy=ty+up*ny;b.vz=tz+up*nz}}}
+    if(up<.75){const sk=b.nb?1:1-.3*(b.cf||0);b.m='roll';b.vx=tx*sk;b.vz=tz*sk;b.vy=0}else{b.nb=1;b.vx=tx+up*nx;b.vy=ty+up*ny;b.vz=tz+up*nz}}}
  }else{const k=surf(b.x,b.z);if(k=='water')return'water';if(!isPen(b.x,b.z))b.lx=b.x,b.lz=b.z;const q=grad(b.x,b.z),s=Math.hypot(b.vx,b.vz),mu=(k=='green'?C.mg:MU[k])*(k=='green'&&s>.05?1-GRN*grainOn(b.x,b.z,b.vx,b.vz):C.bank&&(k=='rough'||k=='deep')&&b.x-cx(-b.z)<0?.3:1),ax=-7*q[0],az=-7*q[1];
   const px=C.pin.x-b.x,pz=C.pin.z-b.z,d=Math.hypot(px,pz);if(d<.115&&s<2.6)return'in';if(d<.075&&s>=2.6&&!b.lip){b.lip=1;b.vx*=.8;b.vz*=.8;if(!pv)snd('pole')}
   if(s<.07&&Math.hypot(ax,az)<mu)return'stop';if(b.t>45)return'stop';
@@ -651,11 +666,11 @@ const vCache={};
 function solveV(c,carry){const k=(c.f?'f':'m')+c.id+Math.round(carry*2);if(vCache[k])return vCache[k];let a=3,b=95;for(let i=0;i<16;i++){const v=(a+b)/2;flat(v,c.a,c.w*v/c.v,1).x<carry?a=v:b=v}return vCache[k]=(a+b)/2}
 function launch(p,err,pv){const c=CL[G.k],E=effect(G.k),a=G.aim+E.yaw+err*(G.k==PUT?.012:.034),d=[Math.sin(a),-Math.cos(a)],b={x:G.x,z:G.z,y:hAt(G.x,G.z)+.03,t:0,lx:G.x,lz:G.z,rx:-d[1],rz:d[0],sp:0,sd:0,kl:0};
  if(G.k==PUT){const v=Math.sqrt(2*MU.green*p*G.rg);return Object.assign(b,{m:'roll',vx:d[0]*v,vz:d[1]*v,vy:0})}
- const v=solveV(c,Math.max(4,distF(p*maxP())*c.c*lieF(G.k)))*E.pw*TV,an=clamp(c.a*(1-G.sy*.16)+E.an,.05,1.13);b.m='fly';b.vx=d[0]*v*Math.cos(an);b.vz=d[1]*v*Math.cos(an);b.vy=v*Math.sin(an);b.kl=1;b.w=c.w*v/c.v*(1-G.sy*.3)*(1+E.an*1.3);b.sp=clamp(c.sp*(1-G.sy),0,1.6);b.sd=G.sx*.0011+err*.0007;b.y+=.05;return b}
+ const v=solveV(c,Math.max(4,distF(p*maxP())*c.c*lieF(G.k)))*E.pw*TV,an=clamp(c.a*(1-G.sy*.16)+E.an,.05,1.13);b.m='fly';b.vx=d[0]*v*Math.cos(an);b.vz=d[1]*v*Math.cos(an);b.vy=v*Math.sin(an);b.kl=1;b.w=c.w*v/c.v*(1-G.sy*.3)*(1+E.an*1.3);b.sp=clamp(c.sp*(1-G.sy)*(1-.92*E.chip+Math.max(0,E.an)*.9),0,1.6);b.cf=E.chip;b.ch=E.chip*(.012+.075*clamp((57-c.loft)/13,0,1));b.sd=G.sx*.0011+err*.0007;b.y+=.05;return b}
 // 擺位：球位與握把（+1 靠前腳/前腿，-1 靠後腳/後腿）。木桿建議靠前腳內側，越短的桿越接近中線
 const REC=[.85,.62,.5,.44,.36,.3,.24,.16,.08,0,0,.04,.1,.15,.3],RECG=[.05,.12,.16,.2,.25,.25,.25,.28,.28,.3,.28,.25,.2,.12,0];
-const setupOf=k=>(store[SK()]&&store[SK()][k])||[REC[k],RECG[k]];
-function effect(k){if(k==PUT)return{an:0,yaw:0,pw:1};const [b,g]=setupOf(k),db=b-REC[k],dg=g-RECG[k];return{an:(db*(3+CL[k].a*180/PI*.2)-dg*(2.5+CL[k].a*180/PI*.13))*PI/180,yaw:-db*.026,pw:1-.11*Math.max(0,Math.abs(db)-.4)-.05*Math.max(0,Math.abs(dg)-.6)}}
+const setupOf=k=>!cpu()&&(store[SK()]&&store[SK()][k])||[REC[k],RECG[k]];
+function effect(k){if(k==PUT)return{an:0,yaw:0,pw:1,chip:0};const [b,g]=setupOf(k),db=b-REC[k],dg=g-RECG[k],an=(db*(3+CL[k].a*180/PI*.2)-dg*(2.5+CL[k].a*180/PI*.13))*PI/180;return{an,chip:k>3?sm(.02,.2,-an):0,yaw:-db*.026,pw:1-.11*Math.max(0,Math.abs(db)-.4)-.05*Math.max(0,Math.abs(dg)-.6)}}
 // 沙坑：要用 180% 力道才有平常 100% 的距離，所以力道條在沙坑會延長到 180%
 const OKR=1; // OK 圈半徑（公尺）：球停在圈內就結束，依慣例加計一推
 const SAND=1.8,maxP=()=>G.lie=='bunk'&&G.k!=PUT?SAND:1,distF=pow=>pow/maxP(); // pow：1 = 100% 力道
@@ -731,13 +746,18 @@ function nearGrass(){if(C.near){W.remove(C.near);C.near.geometry.dispose();C.nea
  const a=[];for(let i=0;i<15000&&a.length<8500;i++){const an=Math.random()*6.283,r=.55+Math.pow(Math.random(),1.5)*27,x=G.x+Math.sin(an)*r,z=G.z+Math.cos(an)*r,k=surf(x,z);if(k!='rough'&&k!='deep')continue;if(r<1.6&&Math.random()<.6)continue;const h=(k=='deep'?.30:.12)*(C.links?1.3:1)*(.6+Math.random()*.8)*(r<2.5?.6:1);a.push({x,z,y:hAt(x,z)-.02,w:h*1.5,h,k:Math.random()*4|0,f:Math.random()<.5,c:.95+Math.random()*.4})}
  if(a.length){C.near=boards(TX.grass,a,4,1,.4);C.near.material.uniforms.tint.value.set(...C.tl)}}
 function place(){const d=dPin();G.rg=[3,6,10,16,25,40].find(r=>r>=d*1.3*(G.lie=='green'?Math.max(1,C.gk):1))||60;const sb=.06+(G.k==PUT?0:setupOf(G.k)[0]-.3)*.16;for(const o of[man,manS]){o.position.set(G.x-Math.sin(G.aim)*sb,0,G.z+Math.cos(G.aim)*sb);o.position.y=mix(hAt(G.x,G.z),hAt(G.x-Math.cos(G.aim),G.z-Math.sin(G.aim)),.6);o.rotation.y=-G.aim}pose(0);
- const b=launch(1,0,1);line.visible=false;C.dp.visible=G.k==PUT&&bQ(C.G,G.x,G.z)<1.6;
+ const b=launch(1,0,1);line.visible=false;C.dp.visible=G.k==PUT&&bQ(C.G,G.x,G.z)<1.6;if(C.dp.visible)slopeTags();
  if(G.k==PUT){ring.visible=false;if(store.easy){const q=launch(clamp((d*C.gk+dyPin()*12+.35)/G.rg,.05,1),0,1),A=line.geometry.attributes.position;let n=0,r;for(let i=0;i<3000&&n<200;i++){r=step(q,1/60,0,0,1);if(i%4==0){A.setXYZ(n++,q.x,q.y+.03,q.z)}if(r)break}line.geometry.setDrawRange(0,n);A.needsUpdate=true;line.visible=true}}
  else{const wx=store.easy?C.W[0]:0,wz=store.easy?C.W[1]:0;for(let i=0;i<2000&&!b.b0;i++)if(step(b,1/60,wx,wz,1))break;const p=b.b0||[b.x,b.z];G.tx=p[0];G.tz=p[1];ring.position.set(p[0],Math.max(hAt(p[0],p[1]),wLev(p[0],p[1]))+.25,p[1]);ring.visible=true}
  aimCam();drawMini()}
 function aimCam(){const p=G.k==PUT,s=Math.sin(G.aim),c=-Math.cos(G.aim),y=hAt(G.x,G.z);
  if(G.view){const x=p?C.pin.x:G.tx,z=p?C.pin.z:G.tz,b=p?9:38;tp.set(x-s*b,0,z-c*b);tp.y=Math.max(hAt(x,z)+(p?5:30),hAt(tp.x,tp.z)+4);tl.set(x,hAt(x,z),z);return}
  const b=p?3.6:5.2,o=p?.35:.55;tp.set(G.x-s*b-c*o,0,G.z-c*b+s*o);tp.y=Math.max(y+(p?1.75:2.15),hAt(tp.x,tp.z)+.9);const f=p?Math.min(dPin(),9):40;tl.set(G.x+s*f,p?mix(y,C.pin.y,.5):y+clamp(dyPin()*.22,-9,9)+.6,G.z+c*f)}
+// 短桿預估：用現在的擺位實際算一次，得到落點、停點與軌跡（不含風）
+function sim(p){const b=launch(p,0,1),P=[[0,0]],y0=b.y,q=(x,z)=>(x-G.x)*Math.sin(G.aim)-(z-G.z)*Math.cos(G.aim);let i=0,r,c=0;const px=C.pin.x;C.pin.x=1e5;while(i++<2600&&!r){r=step(b,1/60,0,0,1);if(i%3==0)P.push([q(b.x,b.z),b.y-y0])}C.pin.x=px;const t=q(b.x,b.z);c=b.b0?q(b.b0[0],b.b0[1]):t;P.push([t,b.y-y0]);return{c,t,P,r}}
+const isShort=()=>G.k>5&&G.k!=PUT&&G.lie!='tee'&&dPin()<70;
+let simK='',simV=null;
+function shortP(){const [b,g]=setupOf(G.k),K=[G.x,G.z,G.k,G.aim.toFixed(3),b,g,G.sy,G.lie,C.stp].join();if(K==simK)return simV;simK=K;const d=dPin();let a=.02,z=1,S;if(sim(1).t<d)return simV={p:1.01,...sim(1)};for(let i=0;i<9;i++){const m=(a+z)/2;S=sim(m);S.t<d?a=m:z=m}const p=(a+z)/2;return simV={p,...sim(p)}}
 function shape(dev){const c=CL[G.k],E=dev?effect(G.k):{an:0,pw:1},v=solveV(c,Math.max(4,c.c*lieF(G.k)))*E.pw*TV,an=clamp(c.a*(1-(dev?G.sy:0)*.16)+E.an,.05,1.13);return{...flat(v,an,c.w*v/c.v*(1-(dev?G.sy:0)*.3)*(1+E.an*1.3)),an}}
 let poseT=0;
 function stance(){const pt=G.k==PUT,[b,g]=setupOf(G.k),E=effect(G.k);$('setup').classList.toggle('off',pt);$('sBall').disabled=$('sGrip').disabled=pt;$('sBall').value=-b*100;$('sGrip').value=-g*100;
@@ -749,6 +769,7 @@ function stance(){const pt=G.k==PUT,[b,g]=setupOf(G.k),E=effect(G.k);$('setup').
  ${wood?`<ellipse cx="${hx+10}" cy="96" rx="31" ry="23" fill="#14191d"/><ellipse cx="${hx+7}" cy="89" rx="19" ry="10" fill="#56626b"/>`:`<path d="M${hx-9} 113L${hx-9} 66Q${hx+4} 58 ${hx+13} 66L${hx+7} 113Z" fill="#aeb9c0" stroke="#4a555c" stroke-width="3"/>`}
  <ellipse cx="${X+4}" cy="98" rx="19" ry="17" fill="#0b200a" opacity=".45"/><circle cx="${X}" cy="93" r="18" fill="#fff"/><circle cx="${X-5}" cy="87" r="11" fill="#fff" stroke="#dfe5e8" stroke-width="2" stroke-dasharray="2 4"/>
  ${T(120,266,'前腳')}${T(604,266,'後腳')}${T(371,322,'中線','start',30)}${T(rx,34,'建議球位','middle',30)}${T(gx+18,470,'握把','start',30)}`;
+ const SP=isShort()?shortP():null;if(SP){const T2=Math.max(SP.t,dPin())*1.05,my=Math.max(...SP.P.map(p=>p[1]),T2*.16)*1.15,x=v=>20+v/T2*680,y=v=>172-clamp(v,0,99)/my*140,n=SP.P.findIndex(p=>p[0]>=SP.c-.01),pt=A=>A.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');$('pFly').innerHTML=`<rect width="720" height="190" fill="#d9ecf2"/><path d="M0 172H720V190H0Z" fill="#6f9440"/><path d="${pt(SP.P.slice(0,n+1))}" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round"/><path d="M${x(SP.c)} 172H${x(SP.t)}" stroke="#ffc83a" stroke-width="9" stroke-linecap="round"/><circle cx="${x(SP.c)}" cy="172" r="9" fill="#e5402a"/><path d="M${x(dPin())} 172V112L${x(dPin())-26} 122L${x(dPin())} 132" fill="#e5402a" stroke="#0a2f40" stroke-width="3"/><text x="20" y="34" font-size="30" font-weight="700" fill="#0a2f40">紅線：飛　黃線：滾</text>`;const f=SP.c/Math.max(SP.t,.1);$('pTxt').innerHTML=`<span>飛 <b>${yd(SP.c)}</b> 碼</span><span>滾 <b>${yd(SP.t-SP.c)}</b> 碼</span><span>滾動占 <b>${Math.round((1-f)*100)}</b>%</span><span>起飛 <b>${(shape(1).an*180/PI).toFixed(0)}</b> 度</span>`;return}
  const A=shape(0),B=shape(1),mx=Math.max(A.x,B.x)*1.06,my=Math.max(A.top,B.top,mx*.16)*1.15,f=P=>P.filter((_,i)=>i%6==0||i==P.length-1).map((p,i)=>(i?'L':'M')+(20+p[0]/mx*680).toFixed(1)+' '+(172-Math.max(0,p[1])/my*150).toFixed(1)).join('');
  $('pFly').innerHTML=`<rect width="720" height="190" fill="#d9ecf2"/><path d="M0 172H720V190H0Z" fill="#6f9440"/><path d="${f(A.P)}" fill="none" stroke="#5d7a87" stroke-width="4" stroke-dasharray="10 9"/><path d="${f(B.P)}" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round"/><text x="700" y="34" text-anchor="end" font-size="30" font-weight="700" fill="#0a2f40">紅線：目前　虛線：建議</text>`;
  const y=E.yaw*180/PI;$('pTxt').innerHTML=`<span>起飛 <b>${(B.an*180/PI).toFixed(1)}</b> 度</span><span>最高 <b>${B.top.toFixed(0)}</b> 公尺</span><span>落點 <b>${yd(B.x)}</b> 碼</span><span>${Math.abs(y)<.15?'方向 正直':'方向 偏'+(y<0?'左':'右')+' <b>'+Math.abs(y).toFixed(1)+'</b> 度'}</span>`}
@@ -759,9 +780,9 @@ function setStance(){const v=[-$('sBall').value/100,-$('sGrip').value/100];for(c
 function bag(o){$('bag').hidden=!o;if(!o)return;$('pose').hidden=true;$('bag').innerHTML=`<header><h2>${fem()?'女球友':'男球友'}的球桿</h2><button id="bagX">關閉</button></header><table><thead><tr><th>球桿</th><th>桿面角</th><th>落地碼數</th><th>起飛角</th><th>最高點</th></tr></thead><tbody>${CL.map((c,i)=>`<tr data-k="${i}" tabindex="0" class="${i==G.k?'on':i==0&&G.lie!='tee'?'no':''}"><td>${c.n}</td><td>${c.loft}°</td><td>${i==PUT?'':yd(flat(c.v*TV,c.a,c.w).x)}</td><td>${i==PUT?'':(c.a*180/PI).toFixed(1)+'°'}</td><td>${i==PUT?'':Math.round(c.top)+' 公尺'}</td></tr>`).join('')}</tbody></table><p>目前 ${C.temp}°C、濕度 ${C.hum}%，平地、無風、建議擺位、滿力。落地後還會滾動。</p>`;
  $('bagX').onclick=()=>bag(0);const go=e=>{const t=e.target.closest('tr[data-k]');if(!t)return;G.k=+t.dataset.k;bag(0);place();hud()};$('bag').onclick=go;$('bag').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();e.stopPropagation();if(e.target.id=='bagX')bag(0);else go(e)}if(e.key=='Escape')bag(0)}}
 function hud(){stance();$('redo').hidden=!G.last;document.body.classList.toggle('cpu',cpu());$('iVs').hidden=!V;if(V){$('iVs').innerHTML=[0,1].map(i=>{const t=nm(i)+' '+(G.tour?E0(vTot(i))+'，':'')+(V.p[i].in?'本洞 '+V.p[i].sc[C.id]+' 桿':'已打 '+(i==V.t?G.n:V.p[i].n)+' 桿');return i==V.t?`<b>${t}</b>`:t}).join('<br>')};const d=dPin(),dy=dyPin(),c=CL[G.k],lf=lieF(G.k);$('iScore').textContent=V?`${nm(V.t)} 第 ${G.n+1} 桿`:`第 ${G.n+1} 桿${G.tour?'，總成績 '+rel(G.sc.reduce((a,s,i)=>a+(s?s-H[i].par:0),0)):''}`;
- $('stat').innerHTML=(G.lie=='green'?`<span>距洞 <b>${d.toFixed(1)}</b> 公尺${okOn()?'，進紅圈就 OK':''}</span><span>${Math.abs(dy)<.03?'大致水平':(dy>0?'上坡 ':'下坡 ')+Math.abs(dy*100).toFixed(0)+' 公分'}</span><span>${(q=>q>.35?'順草，較快':q<-.35?'逆草，較慢':'側草')(grainLine())}</span>`:`<span>距旗 <b>${yd(d)}</b> 碼</span><span>${Math.abs(dy)<1?'高度相當':'果嶺'+(dy>0?'高 ':'低 ')+Math.abs(dy).toFixed(0)+' 公尺'}</span>`)+(G.lie=='green'&&G.k==PUT?`<span>Stimp <b>${C.stp.toFixed(1)}</b> ${stpW(C.stp)}</span>`:`<span>球位 ${S[G.lie]}${G.k!=PUT&&lf<1?'，距離剩 '+Math.round(lf*100)+'%':maxP()>1?'，<b style="font-size:15px;color:var(--red)">180% 力道才有原距離</b>':''}</span>`);const mp=maxP();$('mTick').innerHTML=(mp>1?[50,100,140,180]:[25,50,75,100]).map(v=>`<span style="left:${mPos(v/100/mp)*100}%"${v>100||mp>1&&v==100?' class="hot"':''}>${v}%</span>`).join('');
+ $('stat').innerHTML=(G.lie=='green'?`<span>距洞 <b>${d.toFixed(1)}</b> 公尺${okOn()?'，進紅圈就 OK':''}</span><span>${(([a,b])=>(Math.abs(a)<.003?'前後平':`${a>0?'上坡':'下坡'} <b>${(Math.abs(a)*100).toFixed(1)}</b>%（${Math.abs(dy*100).toFixed(0)} 公分）`)+'</span><span>'+(Math.abs(b)<.003?'左右平':`往${b>0?'右':'左'}彎 <b>${(Math.abs(b)*100).toFixed(1)}</b>%`))(lineSlope())}</span><span>${(q=>q>.35?'順草，較快':q<-.35?'逆草，較慢':'側草')(grainLine())}</span>`:`<span>距旗 <b>${yd(d)}</b> 碼</span><span>${Math.abs(dy)<1?'高度相當':'果嶺'+(dy>0?'高 ':'低 ')+Math.abs(dy).toFixed(0)+' 公尺'}</span>`)+(G.lie=='green'&&G.k==PUT?`<span>Stimp <b>${C.stp.toFixed(1)}</b> ${stpW(C.stp)}</span>`:`<span>球位 ${S[G.lie]}${G.k!=PUT&&lf<1?'，距離剩 '+Math.round(lf*100)+'%':maxP()>1?'，<b style="font-size:15px;color:var(--red)">180% 力道才有原距離</b>':''}</span>`);const mp=maxP();$('mTick').innerHTML=(mp>1?[50,100,140,180]:[25,50,75,100]).map(v=>`<span style="left:${mPos(v/100/mp)*100}%"${v>100||mp>1&&v==100?' class="hot"':''}>${v}%</span>`).join('');
  $('kName').textContent=(innerWidth<=520||innerHeight<=560&&innerWidth<760)?({'19°':'3H 19°','22°':'4H 22°',P:'推桿'}[c.id]||c.id):c.n;const ef=G.k==PUT?1:shape(1).x/(c.c*lf);$('kDist').textContent=G.k==PUT?`${G.rg} 公尺內`:`${yd(c.c*lf*ef)} 碼${(innerWidth<=520||innerHeight<=560&&innerWidth<760)?'\n':'，'}${(shape(1).an*180/PI).toFixed(1)} 度`;
- const gl=G.lie=='green'?grainLine():0,need=G.k==PUT?d*C.gk*(1-GRN*gl)/G.rg:(d+dy*.9)*.97/(c.c*lf*ef);$('mFlag').hidden=need>1;$('mFlag').style.left=mPos(clamp(need,0,1))*100+'%';
+ const gl=G.lie=='green'?grainLine():0,need=G.k==PUT?d*C.gk*(1-GRN*gl)/G.rg:(d+dy*.9)*.97/(c.c*lf*ef);const SP=isShort()?shortP():null,nd=SP?SP.p:need;$('mFlag').hidden=nd>1;$('mFlag').style.left=mPos(clamp(nd,0,1))*100+'%';if(SP&&nd<=1)$('kDist').textContent=`飛 ${yd(SP.c)}${innerWidth<=520||innerHeight<=560&&innerWidth<760?'\n':'，'}滾 ${yd(SP.t-SP.c)} 碼`;
  const z=store.easy?.06:.05;$('mZone').style.left=(IMP-z)*100+'%';$('mZone').style.width=z*200+'%';$('dot').style.left=50+G.sx*36+'%';$('dot').style.top=50-G.sy*36+'%';$('spin').style.visibility=G.k==PUT?'hidden':'';meter()}
 function meter(){$('mCur').style.left=G.cur*100+'%';$('mPow').style.width=G.pw?(mPos(G.pw)-IMP)*100+'%':'0';$('swing').textContent=cpu()?'電腦打球中':G.st=='back'?'定力道 '+Math.round(clamp((G.cur-IMP)/(1-IMP-.01),0,1)*maxP()*100)+'%':G.st=='down'?'擊球！':G.k==PUT?'推桿':'揮桿'}
 function press(){wake();if(cpu()&&G.st!='intro')return;if(G.st=='intro'&&G.vt>.4){$('msg').classList.remove('on');return ready()}
@@ -776,8 +797,15 @@ let aiT=0;
 function redo(){const l=G.last;if(V&&cpu()&&['fly','rest'].includes(G.st))return;if(!l||!['fly','rest','aim','card'].includes(G.st))return;if(G.st=='card'){if(l.best==null)delete BT()[C.id];else BT()[C.id]=l.best;if(l.round==null)delete store[RK()];else store[RK()]=l.round;save();if(G.tour)G.sc[C.id]=null;$('sheet').hidden=true;$('hud').hidden=false}
  if(V){if(V.t!=l.p)stash();const p=V.p[l.p];p.in=false;p.sc[C.id]=null;p.x=l.x;p.z=l.z;p.n=l.n;p.mul++;load(l.p);aiT=0}
  if(G.b)G.b.done=1;G.next=null;G.x=l.x;G.z=l.z;G.n=l.n;G.last=null;G.mul++;ballM.visible=shad.visible=true;C.pole.visible=C.cloth.visible=true;bag(0);ready();G.k=l.k;G.aim=l.aim;G.sx=l.sx;G.sy=l.sy;place();aimCam();cp.copy(tp);cl.copy(tl);hud();say('重打這一桿','上一桿不計',1.4)}
-function fire(){if(!cpu())G.last={p:V?V.t:0,x:G.x,z:G.z,n:G.n,k:G.k,aim:G.aim,sx:G.sx,sy:G.sy,best:BT()[C.id]??null,round:store[RK()]??null};const b=G.b=launch(G.pw,G.err);G.n++;G.px=G.x;G.pz=G.z;G.st='fly';G.acc=0;G.tr=[];G.land=0;G.fa=G.aim;C.dp.visible=line.visible=ring.visible=false;$('deck').hidden=true;trail.visible=G.k!=PUT;
- if(G.k==PUT)snd('putt');else{snd('hit',.5+G.pw*.5);if(!store.easy)say(G.err==0?'正中甜蜜點':Math.abs(G.err)<.35?(G.err>0?'略偏右':'略偏左'):(G.err>0?'右曲球':'左曲球'),'',.9)}C.pole.visible=C.cloth.visible=G.k!=PUT||dPin()>8;hud()}
+// 隨機失誤：每次揮桿（推桿除外）10% 機率，三種各佔三分之一
+const MISS=.1,MS=['fat','early','late'];
+function mishit(b,t){const k=.75+Math.random()*.5,rot=a=>{const c=Math.cos(a),q=Math.sin(a),x=b.vx,z=b.vz;b.vx=x*c-z*q;b.vz=x*q+z*c;const l=Math.hypot(b.vx,b.vz)||1;b.rx=-b.vz/l;b.rz=b.vx/l};
+ if(t=='fat'){const f=.74-.16*k;b.vx*=f;b.vz*=f;b.vy*=f*.88;b.w*=.45;b.sp*=.4}
+ else{const e=t=='early'?-1:1;rot(e*.062*k);b.sd=e*.00075*k;const f=t=='early'?.97:.94;b.vx*=f;b.vz*=f;b.vy*=f}
+ return b}
+const MSAY={fat:['打厚了！','桿頭提早落地，先挖到草皮，距離大減'],early:['釋放過早！','桿面關閉，球往左飛'],late:['釋放過慢！','桿面沒轉正，球往右飛']};
+function fire(){if(!cpu())G.last={p:V?V.t:0,x:G.x,z:G.z,n:G.n,k:G.k,aim:G.aim,sx:G.sx,sy:G.sy,best:BT()[C.id]??null,round:store[RK()]??null};const mt=G.k!=PUT&&Math.random()<MISS?MS[Math.random()*3|0]:null,b=G.b=launch(G.pw,mt?0:G.err);G.miss=mt;if(mt)mishit(b,mt);G.n++;G.px=G.x;G.pz=G.z;G.st='fly';G.acc=0;G.tr=[];G.land=0;G.fa=G.aim;C.dp.visible=line.visible=ring.visible=false;$('deck').hidden=true;trail.visible=G.k!=PUT;
+ if(G.k==PUT)snd('putt');else{snd('hit',.5+G.pw*.5);if(G.miss=='fat')snd('sand');if(G.miss)say(...MSAY[G.miss],2.2);else if(!store.easy)say(G.err==0?'正中甜蜜點':Math.abs(G.err)<.35?(G.err>0?'略偏右':'略偏左'):(G.err>0?'右曲球':'左曲球'),'',.9)}C.pole.visible=C.cloth.visible=G.k!=PUT||dPin()>8;hud()}
 function settle(r){const b=G.b;b.done=1;G.st='rest';G.vt=0;
  if(r=='in'){snd('cup');b.x=C.pin.x;b.z=C.pin.z;ballM.visible=shad.visible=false;const s=G.n;if(s<=C.par)snd('good');say(par(s,C.par),`${s} 桿`,2.6);G.next=()=>finish(s);G.wait=2.6;return}
  if(C.big2&&r!='ob'&&r!='water'&&bQ(C.big2,b.x,b.z)<1){const s=G.n;G.x=b.x;G.z=b.z;snd('cup');if(s<=C.par)snd('good');say(s==1?'一桿進洞！':'小島進洞！',`打進小島的大洞，${s} 桿，${par(s,C.par)}`,3);G.wait=3;G.next=()=>finish(s);return}
@@ -785,7 +813,7 @@ function settle(r){const b=G.b;b.done=1;G.st='rest';G.vt=0;
  if(r=='water'||r=='pen'){if(r=='water')snd('water');G.n++;const dx=G.px-b.lx,dz=G.pz-b.lz,l=Math.hypot(dx,dz)||1;let x=b.lx,z=b.lz,i=0;do{x+=dx/l;z+=dz/l;i++}while(i<l-1&&['water','bunk'].includes(surf(x,z)));if(i>=l-1)x=G.px,z=G.pz;G.x=x;G.z=z;r=='pen'?say('進紅樁處罰區','罰一桿，在進入點附近拋球'):say('下水','罰一桿，在入水點附近拋球');G.wait=2.2}
  else if(r=='ob'||isOB(b.x,b.z)){G.n++;G.x=G.px;G.z=G.pz;say('OB 界外','罰一桿，原地重打');G.wait=2.2}
  else if(okOn()&&dPin2(b.x,b.z)<=OKR&&G.n<C.par*2){G.x=b.x;G.z=b.z;const add=!store.ok,s=Math.max(2,G.n+(add?1:0));snd('cup');if(s<=C.par)snd('good');say('OK！',`進 OK 圈${add?'，加計一推':''}，共 ${s} 桿，${par(s,C.par)}`,2.4);G.wait=2.4;G.next=()=>finish(s);return}
- else{G.x=b.x;G.z=b.z;const k=surf(G.x,G.z),m=Math.hypot(G.x-G.px,G.z-G.pz);G.wait=1.1;if(G.k!=PUT)say(`${yd(m)} 碼`,k=='green'?`上果嶺，距洞 ${dPin().toFixed(1)} 公尺`:k=='bunk'?'進沙坑，下一桿要用 180% 力道才有原距離':S[k],k=='bunk'?2.2:1.3)}
+ else{G.x=b.x;G.z=b.z;const k=surf(G.x,G.z),m=Math.hypot(G.x-G.px,G.z-G.pz);G.wait=1.1;if(G.k!=PUT)say(`${yd(m)} 碼`,k=='green'?`${b.b0&&G.k>5&&m<80?`飛 ${yd(Math.hypot(b.b0[0]-G.px,b.b0[1]-G.pz))}、滾 ${yd(Math.max(0,m-Math.hypot(b.b0[0]-G.px,b.b0[1]-G.pz)))} 碼，`:'上果嶺，'}距洞 ${dPin().toFixed(1)} 公尺`:k=='bunk'?'進沙坑，下一桿要用 180% 力道才有原距離':S[k],k=='bunk'?2.2:1.3)}
  G.next=()=>{if(G.n>=C.par*2){say('雙倍標準桿','撿球，前往下一洞',2);finish(C.par*2);return}V?nextTurn():ready()}}
 function finish(s){if(V){const p=now();p.in=true;p.sc[C.id]=s;G.n=s;stash();return V.p[1-V.t].in?duelSheet():nextTurn()}
  if(s<C.par*2||!BT()[C.id])if(!BT()[C.id]||s<BT()[C.id])BT()[C.id]=s;save();if(G.tour)G.sc[C.id]=s;sheet(s)}
@@ -810,8 +838,15 @@ function drawMini(){const c=$('mini'),x=c.getContext('2d'),pu=G.k==PUT&&G.st!='i
  if(C.island){x.drawImage(C.tex,0,0,1,1,0,0,1,1);x.fillStyle='#86c763';x.beginPath();for(let i=0;i<=40;i++){const a=i/40*2*PI,r=bR(C.G,a);x.lineTo(...P(C.G.x+Math.cos(a)*r,C.G.z+Math.sin(a)*r*C.G.e))}x.fill()}
  if(C.coast&&C.coast[0]!='F'){x.beginPath();const e=C.coast[0]=='L'?-1:1;for(let z=-L-40;z<30;z+=6){let o=C.coast[1]-30;while(o<200&&hAt(cx(-z)+e*o,z)>C.coast[2])o+=3;x.lineTo(...P(cx(-z)+e*o,z))}x.lineTo(e<0?-9:201,H2+9);x.lineTo(e<0?-9:201,-9);x.fill()}
  if(C.pR&&!pu){x.strokeStyle='#ff4a36';x.lineWidth=3;x.beginPath();for(let q=0;q<=L+20;q+=8)x.lineTo(...P(cx(q)+C.pR,-q));x.stroke()}
+ if(pu)for(const a of C.sa){if(a.m<.004||!a.e)continue;const q=P(a.x,a.z),u=-a.gx/a.m,v=-a.gz/a.m,l=5+Math.min(9,a.m*160);x.strokeStyle='#0a2f40aa';x.fillStyle=SLC(a.m);x.lineWidth=1.5;x.beginPath();x.moveTo(q[0]+u*l,q[1]+v*l);x.lineTo(q[0]-u*l*.7-v*4.5,q[1]-v*l*.7+u*4.5);x.lineTo(q[0]-u*l*.7+v*4.5,q[1]-v*l*.7-u*4.5);x.closePath();x.stroke();x.fill()}
  const b=P(G.x,G.z),f=P(C.pin.x,C.pin.z);if(G.st=='aim'){const t=pu?f:P(G.tx,G.tz);x.strokeStyle='#fff';x.lineWidth=3;x.setLineDash([8,6]);x.beginPath();x.moveTo(...b);if(pu)x.lineTo(b[0]+Math.sin(G.aim)*400,b[1]-Math.cos(G.aim)*400);else x.lineTo(...t);x.stroke();x.setLineDash([]);if(!pu){x.strokeStyle='#ffc83a';x.lineWidth=5;x.beginPath();x.arc(t[0],t[1],9,0,7);x.stroke()}}
  if(pu&&okOn()){x.strokeStyle='#e8231a';x.lineWidth=4;x.beginPath();x.arc(f[0],f[1],Math.max(6,OKR*s),0,7);x.stroke()}x.fillStyle='#e5402a';x.fillRect(f[0]-1.5,f[1]-24,3,24);x.beginPath();x.moveTo(f[0],f[1]-24);x.lineTo(f[0]+17,f[1]-17);x.lineTo(f[0],f[1]-10);x.fill();if(foe.visible){const q=P(foe.position.x,foe.position.z);x.fillStyle=V.t?'#fff':'#ffd84a';x.strokeStyle='#0a2f40';x.lineWidth=3;x.beginPath();x.arc(q[0],q[1],7,0,7);x.fill();x.stroke()}x.fillStyle=V&&V.t?'#ffd84a':'#fff';x.strokeStyle='#0a2f40';x.lineWidth=3;x.beginPath();x.arc(b[0],b[1],7,0,7);x.fill();x.stroke()}
+// 果嶺坡度標示：推桿線附近的百分比數字，每次站上球位重新挑選
+const SLC=m=>m<.01?'#ffffff':m<.02?'#c9f26b':m<.035?'#ffd23e':'#ff5a3c',tagC={};
+const tagM=m=>{const t=(m*100).toFixed(1)+'%';if(tagC[t])return tagC[t];const c=document.createElement('canvas');c.width=256;c.height=112;const x=c.getContext('2d');x.font='700 88px "Barlow Condensed","Noto Sans TC",sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=20;x.lineJoin='round';x.strokeStyle='#0a2f40';x.strokeText(t,128,60);x.fillStyle='#ffffff';x.fillText(t,128,60);const q=new T.CanvasTexture(c);q.generateMipmaps=false;q.minFilter=T.LinearFilter;q.encoding=T.sRGBEncoding;return tagC[t]=new T.SpriteMaterial({map:q,transparent:true,depthWrite:false,fog:false})};
+function slopeTags(){C.st2.clear();const dx=C.pin.x-G.x,dz=C.pin.z-G.z,L=Math.hypot(dx,dz)||1;for(const a of C.sa){const px=a.x-G.x,pz=a.z-G.z,f=(px*dx+pz*dz)/L,w=Math.abs(px*dz-pz*dx)/L;if(f<1.2||f>L+4||w>5.5||!a.e||Math.hypot(a.x-C.pin.x,a.z-C.pin.z)<.8)continue;const s=new T.Sprite(tagM(a.m)),k=clamp(f*.062,.34,1)*1.5;s.scale.set(k,k*.4375,1);s.position.set(a.x,hAt(a.x,a.z)+k*.32,a.z);s.renderOrder=2;C.st2.add(s)}}
+// 推桿線上的平均坡度：前後（正=上坡）與左右（正=往右彎）
+function lineSlope(){const dx=C.pin.x-G.x,dz=C.pin.z-G.z,L=Math.hypot(dx,dz)||1;let a=0,b=0;for(let i=0;i<9;i++){const t=(i+.5)/9,q=grad(G.x+dx*t,G.z+dz*t);b+=-(q[0]*-dz/L+q[1]*dx/L)/9}return[dyPin()/L,b]}
 function drawBall(){const b=G.b&&!G.b.done?G.b:{x:G.x,z:G.z,y:hAt(G.x,G.z)},d=cp.distanceTo(ballM.position),s=clamp(d*.055,1.5,14),h=hAt(b.x,b.z);ballM.position.set(b.x,Math.max(b.y,h)+.032*s,b.z);ballM.scale.setScalar(s);shad.position.set(b.x,Math.max(h,wLev(b.x,b.z))+.015+s*.004,b.z);shad.scale.setScalar(s)}
 
 /* ───────── 主迴圈 ───────── */
@@ -820,7 +855,7 @@ let fN=0,fT=0,low=false,odd=0;
 // 裝置較慢時自動降低解析度
 const pace=ms=>{if(low||ms>200)return;fT+=ms;if(++fN==90){if(fT/fN>30){low=true;R.setPixelRatio(1);RT.setSize(400,250);const w=$('stage').clientWidth,h=$('stage').clientHeight;R.setSize(w,h,false)}fN=fT=0}};
 function tick(now){pace(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;advance(dt);if(!low||(odd^=1))mirror();R.render(sc,cam);requestAnimationFrame(tick)}
-function advance(dt){if(!C)return;time+=dt;U.t.value=reduce?0:time;breeze(dt);G.vt+=dt;let sp=4;
+function advance(dt){if(!C)return;C.sl.visible=C.dp.visible;time+=dt;U.t.value=reduce?0:time;breeze(dt);G.vt+=dt;let sp=4;
  if(poseT>0&&!$('pose').hidden&&(poseT-=dt)<=0)$('pose').hidden=true;if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');
  if(G.st=='menu'){menuCam(reduce?0:time);sp=3}
  else if(G.st=='intro'){const t=clamp(G.vt/4.6,0,1),e=t*t*(3-2*t),s=mix(C.L-20,teeS()-9,e),x=cx(clamp(s,0,C.L));tp.set(x,0,-s+14);tp.y=Math.max(hAt(x,-s)+mix(26,4,e),hAt(tp.x,tp.z)+3);const k=clamp(s+75,0,C.L);tl.set(cx(k),hAt(cx(k),-k)+1,-k-10);if(G.vt<.1){cp.copy(tp);cl.copy(tl)}sp=6;if(t>=1)ready()}
@@ -879,7 +914,7 @@ function dress(){CL=fem()?CLF:CLM;for(const o of[man,manS])o.material.uniforms.m
 for(const [i,w]of[['whoM','m'],['whoF','f']])$(i).onclick=()=>{wake();if(store.who==w||w=='m'&&!fem())return;store.who=w;save();dress();meta()};
 const boot=async d=>{try{await loadTex()}catch(e){$('load').textContent='圖片載入失敗，請重新整理頁面';return}$('pM').src=ASSET.front;$('pF').src=ASSET.ladyfront;dress();d=d||{};if(d.e){G.a=d.a;G.e=d.e}if(d.sc&&d.sc.length<H.length)d.sc=[...d.sc,...Array(H.length-d.sc.length).fill(null)];if(d.playing&&d.V){const sv=JSON.parse(JSON.stringify(d.V));V=JSON.parse(JSON.stringify(sv));G.id=d.id;G.tour=d.tour;startHole(d.id);if(sv.p.some(p=>p.n)){V=sv;load(sv.t);if(now().in)load(1-sv.t);ready()}}else if(d.playing){G.id=d.id;G.tour=d.tour;G.sc=d.sc;startHole(d.id);if(d.n){G.x=d.x;G.z=d.z;G.n=d.n;ready()}}else select(d.id||0);modeUI();$('load').hidden=true;requestAnimationFrame(tick)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({V:V&&(['menu','card','intro'].includes(G.st)||stash(),V),id:G.id,tour:G.tour,a:G.a,e:G.e,sc:G.sc,x:G.x,z:G.z,n:G.n,playing:!['menu','card'].includes(G.st)}));hot?.ready?hot.ready(boot):boot(hot?.data);
-window.golf={setStp,isPen,isOB,hAt,grainOn,grainLine,okOn,get air(){return[AIR,TV,AF]},flat,get V(){return V},setV,modeUI,think,maxP,lieF,redo,fire,shape,effect,store,stance,showPose,setStance,poseTest:pose,get gust(){return gust},U,get AM(){return AM},get AC(){return AC},R,sc,cam,mirror,G,get CL(){return CL},dress,H,get C(){return C},advance,press,hit,launch,step,surf,startHole,ready,place,hud,select,toMenu,dPin};
+window.golf={mishit,lineSlope,sim,shortP,isShort,setStp,isPen,isOB,hAt,grainOn,grainLine,okOn,get air(){return[AIR,TV,AF]},flat,get V(){return V},setV,modeUI,think,maxP,lieF,redo,fire,shape,effect,store,stance,showPose,setStance,poseTest:pose,get gust(){return gust},U,get AM(){return AM},get AC(){return AC},R,sc,cam,mirror,G,get CL(){return CL},dress,H,get C(){return C},advance,press,hit,launch,step,surf,startHole,ready,place,hud,select,toMenu,dPin};
 }
 </script>
 </body>
