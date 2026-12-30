@@ -76,8 +76,8 @@ img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
 }
 </style>
 <section id="menu">
- <header><h1>聯誼18洞</h1><p>台灣球場各取一個最難忘的性格，打成十八洞，再加精選九洞和統帥三洞。</p></header>
- <div id="nine" role="group" aria-label="選擇九洞"><button id="n0">前九<span class="x">洞</span></button><button id="n1">後九<span class="x">洞</span></button><button id="n2">精選<span class="x">九洞</span></button><button id="n3">統帥<span class="x">三洞</span></button></div>
+ <header><h1>聯誼18洞</h1><p>台灣球場各取一個最難忘的性格，打成十八洞，再加精選九洞和統帥四洞。</p></header>
+ <div id="nine" role="group" aria-label="選擇九洞"><button id="n0">前九<span class="x">洞</span></button><button id="n1">後九<span class="x">洞</span></button><button id="n2">精選<span class="x">九洞</span></button><button id="n3">統帥<span class="x">四洞</span></button></div>
  <svg id="map" viewBox="0 0 440 560" role="group" aria-label="台灣球場地圖"></svg>
  <footer>球場特色參考交通部觀光署介紹，台北、東華、大崗山參考官網球道攻略，棕梠湖參考 Kimigolf，統帥參考衛星空照與球道攻略影片，部分碼數參考 ShotNavi 與 GolfPass。地形為遊戲設計，非實測，與各球場無合作關係。</footer>
 </section>
@@ -347,7 +347,10 @@ const H=[
  d:'130 碼的短三桿洞，沒有太多障礙。開球時左側有水池，左邊是長滿樹的山坡，果嶺偏硬。',tip:'瞄右邊一點避開水池。果嶺硬，球會往前滾，寧小勿大。'},
 {n:'統帥高爾夫球場 第 6 洞',nk:'統帥6',at:'桃園蘆竹',ll:[121.306,25.068],lb:[84,270,'l'],par:4,L:347,path:[[0,0],[130,3],[240,5],[347,0]],prof:[24,16,10,6,4],w:18,sL:3,sR:16,amp:1.6,tilt:.05,
  wind:[30,2],tree:'pine',mix:[['pine',7],['broad',2],['broad2',2]],dens:1.15,sky:'bright',mt:'hills',g:{r:14,k:'tilt',a:.016,b:-.014},bk:[],pond:[],cp:[-23,'#a9a89f'],
- d:'380 碼，一路下坡的四桿洞。左邊一整排高大的松樹，右邊是山坡，球道由右往左斜。',tip:'第一桿打球道右側，球會順著坡往下滾。第二桿還是下坡，要少拿一點距離。'}];
+ d:'380 碼，一路下坡的四桿洞。左邊一整排高大的松樹，右邊是山坡，球道由右往左斜。',tip:'第一桿打球道右側，球會順著坡往下滾。第二桿還是下坡，要少拿一點距離。'},
+{n:'統帥高爾夫球場 代表洞（舊第 5 洞）',nk:'統帥代表洞',at:'桃園蘆竹',ll:[121.306,25.068],lb:[84,350,'l'],par:4,L:413,path:[[0,0],[200,-3],[413,0]],prof:[24,13,9,8,9],w:17,sL:-4,sR:30,amp:1.6,obL:50,
+ wind:[170,2],tree:'broad',mix:[['broad',5],['broad2',5],['pine',3]],dens:1.4,sky:'day',mt:'hills',g:{r:13.5,k:'tilt',a:-.016,b:.018},bk:[],pond:[],
+ d:'452 碼，全場難度第一的四桿洞。從高高的發球台往下打，左邊是一大片密林，右邊是高聳的斜坡。',tip:'瞄球道左側，第二桿攻果嶺的角度最好。別太貪，左邊就是密林。'}];
 
 
 
@@ -715,7 +718,7 @@ function breeze(dt){const n=noise(time*.17,3)*.7+noise(time*.55,8)*.3;gust+=(cla
 /* ───────── 遊戲狀態 ───────── */
 let store={best:{},easy:false};try{Object.assign(store,JSON.parse(localStorage.getItem('huandao9')||'{}'))}catch(e){}
 let V=null; // 對戰：{p:[兩位球友], t:輪到誰}
-const now=()=>V&&V.p[V.t],cpu=()=>!!(V&&V.p[V.t].ai),fem=()=>(V?V.p[V.t].who:store.who)=='f',RK=()=>(fem()?'roundF':'round')+(G.e==29?'D':G.e==26?'C':G.e==17?G.a?'B':'X':''),SK=()=>fem()?'stanceF':'stance',BT=()=>{const k=fem()?'bestF':'best';return store[k]=store[k]||{}};
+const now=()=>V&&V.p[V.t],cpu=()=>!!(V&&V.p[V.t].ai),fem=()=>(V?V.p[V.t].who:store.who)=='f',RK=()=>(fem()?'roundF':'round')+(G.e==30?'E':G.e==26?'C':G.e==17?G.a?'B':'X':''),SK=()=>fem()?'stanceF':'stance',BT=()=>{const k=fem()?'bestF':'best';return store[k]=store[k]||{}};
 const okOn=()=>store.ok!=2; // 0 開（加一推）、1 開（不加）、2 關
 const save=()=>{try{localStorage.setItem('huandao9',JSON.stringify(store))}catch(e){}};
 const G={st:'menu',id:0,tour:false,a:0,e:8,sc:Array(H.length).fill(null),x:0,z:0,n:0,k:0,aim:0,sx:0,sy:0,lie:'tee',rg:10,b:null,cur:.12,pw:0,view:false,vt:0};
@@ -742,7 +745,7 @@ function think(){const gau=()=>gau0()*(now().who=='f'?1.35:1);const b0=G.aim;let
  V.tp=clamp(p,.04,1);V.te=clamp(gau()*.3,-1,1)}
 const teeS=()=>fem()?C.tf:0,len=()=>(C.arc||C.L)-teeS();
 function meta(){const i=G.id,D=H[i];$('cMeta').innerHTML=`<span>${D.at}</span><span>標準桿 <b>${D.par}</b></span><span><b>${store.mode!='vs'?yd(len()):[...new Set([store.duel?.a||'m',store.duel?.b||'f'])].sort().reverse().map(w=>yd((C.arc||C.L)-(w=='f'?C.tf:0))).join('／')}</b> 碼</span>${store.mode=='vs'?'':`<span>最佳 <b>${BT()[i]||'尚未完成'}</b></span>`}`;}
-function select(i){G.id=i;setNine(i/9|0);build(i);const D=H[i];$('cName').textContent=D.n;meta();$('cDesc').textContent=D.d;document.querySelectorAll('#map .pin').forEach((p,k)=>{p.classList.toggle('on',k==i);p.setAttribute('aria-pressed',k==i)});ballM.visible=shad.visible=gf.visible=ring.visible=line.visible=trail.visible=false;menuCam(0,1)}
+function select(i){G.id=i;setNine(Math.min(i/9|0,3));build(i);const D=H[i];$('cName').textContent=D.n;meta();$('cDesc').textContent=D.d;document.querySelectorAll('#map .pin').forEach((p,k)=>{p.classList.toggle('on',k==i);p.setAttribute('aria-pressed',k==i)});ballM.visible=shad.visible=gf.visible=ring.visible=line.visible=trail.visible=false;menuCam(0,1)}
 function menuCam(t,snap){const a=-.35+Math.sin(t*.09)*.28,p=C.pin,r=C.par==3?62:66;tp.set(p.x-Math.sin(a)*r,0,p.z+Math.cos(a)*r);tp.y=Math.max(p.y+17,hAt(tp.x,tp.z)+9);tl.set(p.x,p.y+3,p.z);if(snap){cp.copy(tp);cl.copy(tl)}}
 function toMenu(){V=null;foe.visible=false;dress();bag(0);$('pose').hidden=true;G.st='menu';document.body.className='menu';$('menu').hidden=$('card').hidden=false;$('hud').hidden=$('sheet').hidden=true;select(G.id)}
 function startHole(i){G.last=null;G.mul=0;$('pose').hidden=true;G.id=i;build(i);document.body.className=V?'vs':'';if(V){const [a,b]=V.p;let f=0;for(let h=i-1;h>=G.a&&G.tour;h--)if(a.sc[h]!=b.sc[h]){f=a.sc[h]<b.sc[h]?0:1;break}if(a.who!=b.who)f=a.who=='m'?0:1;for(const p of V.p){p.x=p.who=='f'?C.tx:0;p.z=p.who=='f'?-C.tf:0;p.n=0;p.in=false;p.mul=0}V.t=f;dress();ballMat.color.set(f?'#ffd84a':'#ffffff')}else ballMat.color.set('#ffffff');foe.visible=false;aiT=0;$('menu').hidden=$('card').hidden=$('sheet').hidden=true;$('hud').hidden=false;G.n=0;G.x=fem()?C.tx:0;G.z=-teeS();G.lie='tee';G.st='intro';G.vt=0;$('deck').hidden=true;$('pin').hidden=true;ring.visible=line.visible=trail.visible=gf.visible=false;ballM.visible=shad.visible=true;const D=C;$('iName').textContent=D.n;info();$('wV').textContent=C.wv.toFixed(1);$('aT').textContent=C.temp+'°C';$('aH').textContent=C.hum+'%';say(D.nk,D.tip,reduce?2:4.6);drawBall();drawMini();hud();if(reduce)ready()}
@@ -922,7 +925,7 @@ const mode=()=>$('bMode').textContent='難度：'+(store.easy?'輕鬆':'標準')
  $('map').innerHTML=`<path class="isle" d="${d}"/>${mt}`+H.map((h,i)=>{const x=X(h.ll[0]),y=Y(h.ll[1]),[a,b,s]=h.lb;return`<g class="pin" role="button" tabindex="0" aria-label="${h.n}"><line class="lead" x1="${x}" y1="${y}" x2="${a}" y2="${b}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#e5402a" stroke="#fff"/><rect x="${s=='r'?a-16:a-70}" y="${b-20}" width="88" height="40" fill="transparent"/><circle class="disc" cx="${a}" cy="${b}" r="13"/><text class="no" x="${a}" y="${b+5.5}">${i+1}</text><text class="nm" x="${s=='r'?a+18:a-18}" y="${b+5}" text-anchor="${s=='r'?'start':'end'}">${h.nk}</text></g>`}).join('');
  document.querySelectorAll('#map .pin').forEach((p,i)=>{p.onclick=()=>select(i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();select(i)}}})}
 {const q=matchMedia('(max-width:760px)'),f=()=>{$('map').setAttribute('viewBox',q.matches?'28 -10 346 570':'0 0 440 560');$('map').setAttribute('preserveAspectRatio',q.matches?'xMidYMin':'xMidYMid')};q.onchange=f;f()}
-let nine=0;const setNine=(k,sel)=>{nine=k;for(let i=0;i<4;i++)$('n'+i).setAttribute('aria-pressed',i==k);$('bTour').textContent=['前','後','精選','統帥'][k]+(k>1&&innerWidth<=520?'開球':k==3?'三洞開球':'九洞開球');document.querySelectorAll('#map .pin').forEach((p,i)=>p.classList.toggle('off',(i/9|0)!=k));if(sel)select(k*9)};$('n0').onclick=()=>setNine(0,1);$('n1').onclick=()=>setNine(1,1);$('n2').onclick=()=>setNine(2,1);$('n3').onclick=()=>setNine(3,1);
+let nine=0;const setNine=(k,sel)=>{nine=k;for(let i=0;i<4;i++)$('n'+i).setAttribute('aria-pressed',i==k);$('bTour').textContent=['前','後','精選','統帥'][k]+(k>1&&innerWidth<=520?'開球':k==3?'四洞開球':'九洞開球');document.querySelectorAll('#map .pin').forEach((p,i)=>p.classList.toggle('off',Math.min(i/9|0,3)!=k));if(sel)select(k*9)};$('n0').onclick=()=>setNine(0,1);$('n1').onclick=()=>setNine(1,1);$('n2').onclick=()=>setNine(2,1);$('n3').onclick=()=>setNine(3,1);
 /* 啟動與更新保留進度 */
 function dress(){CL=fem()?CLF:CLM;for(const o of[man,manS])o.material.uniforms.map.value=fem()?TX.lady:TX.man;$('hero').src=fem()?ASSET.ladyfront:ASSET.front;$('whoM').setAttribute('aria-pressed',!fem());$('whoF').setAttribute('aria-pressed',fem())}
 for(const [i,w]of[['whoM','m'],['whoF','f']])$(i).onclick=()=>{wake();if(store.who==w||w=='m'&&!fem())return;store.who=w;save();dress();meta()};
