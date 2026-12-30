@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>環島十八洞</title>
+<title>聯誼18洞</title>
 <meta name="claude:search" content="A 3D golf game in Traditional Chinese. The player tours Taiwan by playing eighteen holes, each inspired by the terrain and character of a different Taiwanese golf course, from a windy river-mouth hole to a floodlit night hole and an island green. Photo-textured golfer, forests, turf and reflective water. Pick a male or female golfer, who play from different tees with their own club distances, and a course on an illustrated map, choose a club, aim, set ball position and grip with sliders that change launch angle, and time a swing meter. Also called: 台灣高爾夫遊戲, golf simulator, 3D browser golf.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -31,7 +31,7 @@ b.n{font-family:var(--num);font-weight:700}
 #menu{position:absolute;inset:0 54% 0 0;background:var(--sea);color:#fff;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:clamp(16px,3vh,32px) clamp(16px,2.6vw,40px) 16px;gap:8px}
 #menu h1{margin:0;font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.05}
 #menu header p{margin:6px 0 0;color:var(--soft)}
-#nine{display:grid;grid-template-columns:1fr 1fr 1.25fr;background:#ffffff24;border-radius:10px;padding:3px;max-width:380px}#nine button{padding:0 6px;white-space:nowrap;background:none;color:#fff}#nine button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#nine{display:grid;grid-template-columns:1fr 1fr 1.25fr 1.25fr;background:#ffffff24;border-radius:10px;padding:3px;max-width:440px}#nine button{padding:0 6px;white-space:nowrap;background:none;color:#fff}#nine button[aria-pressed=true]{background:#fff;color:var(--ink)}
 #map .pin.off{display:none}
 #map{width:100%;height:100%;display:block;overflow:visible}
 #map .isle{fill:#8cc58a;stroke:#d8efc9;stroke-width:2.5;stroke-linejoin:round}
@@ -76,10 +76,10 @@ img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
 }
 </style>
 <section id="menu">
- <header><h1>環島十八洞</h1><p>台灣球場各取一個最難忘的性格，打成十八洞，再加精選九洞。</p></header>
- <div id="nine" role="group" aria-label="選擇九洞"><button id="n0">前九<span class="x">洞</span></button><button id="n1">後九<span class="x">洞</span></button><button id="n2">精選<span class="x">九洞</span></button></div>
+ <header><h1>聯誼18洞</h1><p>台灣球場各取一個最難忘的性格，打成十八洞，再加精選九洞和統帥三洞。</p></header>
+ <div id="nine" role="group" aria-label="選擇九洞"><button id="n0">前九<span class="x">洞</span></button><button id="n1">後九<span class="x">洞</span></button><button id="n2">精選<span class="x">九洞</span></button><button id="n3">統帥<span class="x">三洞</span></button></div>
  <svg id="map" viewBox="0 0 440 560" role="group" aria-label="台灣球場地圖"></svg>
- <footer>球場特色參考交通部觀光署介紹，台北、東華、大崗山參考官網球道攻略，棕梠湖參考 Kimigolf，部分碼數參考 ShotNavi 與 GolfPass。地形為遊戲設計，非實測，與各球場無合作關係。</footer>
+ <footer>球場特色參考交通部觀光署介紹，台北、東華、大崗山參考官網球道攻略，棕梠湖參考 Kimigolf，統帥參考衛星空照與球道攻略影片，部分碼數參考 ShotNavi 與 GolfPass。地形為遊戲設計，非實測，與各球場無合作關係。</footer>
 </section>
 <section id="card" aria-live="polite">
  <h2 id="cName"></h2><div class="meta" id="cMeta"></div><p id="cDesc"></p>
@@ -337,7 +337,18 @@ const H=[
  d:'201 碼的長三桿洞。左邊水池裡有一座孤島，島上立著一群奇石，是日本景觀設計師親自監工堆出來的。',tip:'左邊是水，右側 150 碼處有沙坑。用長一點的桿子，瞄果嶺中央。'},
 {n:'大崗山高爾夫球場 夜間第 19 洞',nk:'大崗山19',at:'高雄田寮',ll:[120.371,22.893],lb:[78,468,'l'],par:4,L:384,path:[[0,0],[170,2],[384,-8]],prof:[14,7,5,6,10],w:19,sL:10,sR:4,amp:1.6,obB:30,
  wind:[210,2],tree:'broad',mix:[['tier',4],['broad',3],['broad2',2],['arau',2]],dens:.8,sky:'night',mt:'hills',g:{r:15,k:'tilt',a:-.014,b:.018},bk:[[368,-19,5,1.3],[380,20,5,1.1],[405,5,4.5,.6]],pond:[[44,30,15,1.1],[160,-46,18,1.4]],club:[58,-4],cp:[-27,'#8f948f'],
- d:'大崗山晚上才開放的隱藏洞，滿場燈光。發球台右前方和左側各有一座水池，果嶺後方就是會館。官方 452 碼，遊戲縮短成一般梯台的長度。',tip:'第一桿打球道中間。果嶺兩側有沙坑，後面是界外，短一點比長好。'}];
+ d:'大崗山晚上才開放的隱藏洞，滿場燈光。發球台右前方和左側各有一座水池，果嶺後方就是會館。官方 452 碼，遊戲縮短成一般梯台的長度。',tip:'第一桿打球道中間。果嶺兩側有沙坑，後面是界外，短一點比長好。'},
+/* 統帥：第 1 洞形狀由衛星空照量得；第 2、6 洞依教練攻略影片的球道圖、碼數與實景 */
+{n:'統帥高爾夫球場 第 1 洞',nk:'統帥1',at:'桃園蘆竹',ll:[121.306,25.068],lb:[84,110,'l'],par:5,L:464,arc:541,path:[[0,0],[71,-18],[117,-18],[158,-4],[195,4],[239,36],[279,71],[312,91],[339,102],[403,75],[464,0]],prof:[6,5,5,7,9,11,12],w:19,sL:20,sR:5,amp:1.4,obL:46,obR:48,
+ wind:[200,2.5],tree:'broad',mix:[['broad',5],['broad2',5],['pine',3]],dens:1.35,sky:'day',mt:'hills',g:{r:13,k:'tilt',a:.018,b:.014,e:1},bk:[[328,25,7,1.5],[492,9,13,.36]],pond:[[104,30,12,1.4],[413,-36,16,1.05],[484,94,15,1]],cp:[-20,'#a9a89f',372],
+ d:'統帥的開場洞，592 碼的狹窄 S 型球道，兩側都是界外。先往右彎再左轉，果嶺左前方有水池，後面橫著一座長沙坑。',tip:'第一桿守住球道中間就好。最後左轉進果嶺，水池在左邊，瞄右半邊。'},
+{n:'統帥高爾夫球場 第 2 洞',nk:'統帥2',at:'桃園蘆竹',ll:[121.306,25.068],lb:[84,190,'l'],par:3,L:119,path:[[0,0],[119,2]],prof:[5,4,4,5],w:18,sL:18,sR:4,amp:1.2,
+ wind:[150,2],tree:'broad',mix:[['broad',5],['broad2',5],['pine',1.5]],dens:1.2,sky:'day',mt:'hills',g:{r:14,k:'tilt',a:-.018,b:.016,e:.8},bk:[],pond:[[44,-32,13,1.3]],
+ d:'130 碼的短三桿洞，沒有太多障礙。開球時左側有水池，左邊是長滿樹的山坡，果嶺偏硬。',tip:'瞄右邊一點避開水池。果嶺硬，球會往前滾，寧小勿大。'},
+{n:'統帥高爾夫球場 第 6 洞',nk:'統帥6',at:'桃園蘆竹',ll:[121.306,25.068],lb:[84,270,'l'],par:4,L:347,path:[[0,0],[130,3],[240,5],[347,0]],prof:[24,16,10,6,4],w:18,sL:3,sR:16,amp:1.6,tilt:.05,
+ wind:[30,2],tree:'pine',mix:[['pine',7],['broad',2],['broad2',2]],dens:1.15,sky:'bright',mt:'hills',g:{r:14,k:'tilt',a:.016,b:-.014},bk:[],pond:[],cp:[-23,'#a9a89f'],
+ d:'380 碼，一路下坡的四桿洞。左邊一整排高大的松樹，右邊是山坡，球道由右往左斜。',tip:'第一桿打球道右側，球會順著坡往下滾。第二桿還是下坡，要少拿一點距離。'}];
+
 
 
 // 球桿：桿面角(度)、初速(英里/時)、起飛角(度)、倒旋(轉/分)、停球能力、建議球位、建議握把。落地距離由飛行模型算出
@@ -352,7 +363,7 @@ let CL=CLM;
 const PUT=14, S={tee:'發球台',fair:'球道',rough:'粗草',deep:'長草',bunk:'沙坑',green:'果嶺',fringe:'果嶺邊',water:'水池'};
 const MU={tee:1.7,fair:1.7,rough:5,deep:7,bunk:13,green:.58,fringe:1.1};
 // 果嶺速度 Stimp（呎）：測速器放球初速 1.83 公尺/秒，平地滾的距離。滾動阻力 = 1.83² / (2 × 距離)
-const STP=[['美麗華',10.3],['棕梠湖',10.4],['鴻禧',10.5],['東方',10.2],['東華',9.8],['斑芝花',9.8],['台北',9.6],['南一',9.6],['大崗山',9.3],['老淡水',9.2],['南峰',9.2]];
+const STP=[['美麗華',10.3],['棕梠湖',10.4],['鴻禧',10.5],['東方',10.2],['東華',9.8],['斑芝花',9.8],['台北',9.6],['南一',9.6],['大崗山',9.3],['統帥',9.4],['老淡水',9.2],['南峰',9.2]];
 const setStp=()=>{const v=store.stp||clamp((STP.find(a=>C.nk.startsWith(a[0]))||[0,9])[1]-(C.hum-75)*.02,7.5,12);C.stp=Math.round(v*10)/10;C.mg=1.83*1.83/(2*C.stp*.3048);C.gk=C.mg/MU.green};
 const stpW=v=>v<8.5?'偏慢':v<9.5?'中等':v<10.5?'偏快':'很快';
 const BE={tee:[.3,.62],fair:[.32,.62],rough:[.2,.42],deep:[.12,.3],bunk:[.04,.12],green:[.3,.52],fringe:[.3,.55]};
@@ -544,7 +555,7 @@ function build(id){
  const poly=(b,k)=>{g.beginPath();for(let i=0;i<=48;i++){const a=i/48*2*PI,r=bR(b,a)*k,x=b.x+Math.cos(a)*r,z=b.z+Math.sin(a)*r*b.e;i?g.lineTo(x,z):g.moveTo(x,z)}g.closePath()};
  const fw=e=>{g.beginPath();const a=C.f0,b=C.f1,n=90;for(let i=0;i<=n;i++){const s=mix(a,b,i/n);g[i?'lineTo':'moveTo'](cx(s)-half(s)-e,-s)}for(let i=n;i>=0;i--){const s=mix(a,b,i/n);g.lineTo(cx(s)+half(s)+e,-s)}g.closePath()};
  const strip=(a,b,wd,ang,B)=>{g.save();g.clip();g.fillStyle=a;g.fillRect(X0,C.z0,XW,zl);g.translate(B.x,B.z);g.rotate(ang);g.fillStyle=b;for(let i=-60;i<60;i++)g.fillRect(-320,i*wd*2,640,wd);g.restore()};
- if(C.f1){if(D.dens>.4){g.save();g.filter='blur(5px)';g.fillStyle='#2f4420';g.fillRect(X0,C.z0,XW,zl);g.globalCompositeOperation='source-over';g.restore();g.save();g.filter='blur(6px)';g.strokeStyle=g.fillStyle=ro;g.lineWidth=2*C.w+30;g.lineJoin='round';g.beginPath();for(let q=-24;q<=L+14;q+=6)g.lineTo(cx(q),-q);g.stroke();poly(C.G,2);g.fill();for(const b of C.bunks){poly(b,1.7);g.fill()}for(const b of C.ponds){poly(b,1.2);g.fill()}g.restore()}if(D.cp){const [o,c]=D.cp,ln=(w,k)=>{g.lineWidth=w;g.strokeStyle=k;g.lineCap='round';g.beginPath();for(let q=-16;q<=L+18;q+=5){const x=cx(q)+o+Math.sin(q*.031+id)*3.2;g[q>-16?'lineTo':'moveTo'](x,-q)}g.stroke()};if(!C.ponds.some(p=>{for(let q=0;q<L;q+=6)if(bQ(p,cx(q)+o+Math.sin(q*.031+id)*3.2,-q)<1.08)return 1})){ln(3.5,'#4c5a2c70');ln(2.6,c)}}
+ if(C.f1){if(D.dens>.4){g.save();g.filter='blur(5px)';g.fillStyle='#2f4420';g.fillRect(X0,C.z0,XW,zl);g.globalCompositeOperation='source-over';g.restore();g.save();g.filter='blur(6px)';g.strokeStyle=g.fillStyle=ro;g.lineWidth=2*C.w+30;g.lineJoin='round';g.beginPath();for(let q=-24;q<=L+14;q+=6)g.lineTo(cx(q),-q);g.stroke();poly(C.G,2);g.fill();for(const b of C.bunks){poly(b,1.7);g.fill()}for(const b of C.ponds){poly(b,1.2);g.fill()}g.restore()}if(D.cp){const [o,c]=D.cp,ln=(w,k)=>{g.lineWidth=w;g.strokeStyle=k;g.lineCap='round';g.beginPath();for(let q=-16;q<=(D.cp[2]||L+18);q+=5){const x=cx(q)+o+Math.sin(q*.031+id)*3.2;g[q>-16?'lineTo':'moveTo'](x,-q)}g.stroke()};if(!C.ponds.some(p=>{for(let q=0;q<(D.cp[2]||L);q+=6)if(bQ(p,cx(q)+o+Math.sin(q*.031+id)*3.2,-q)<1.08)return 1})){ln(3.5,'#4c5a2c70');ln(2.6,c)}}
  fw(2.6);g.fillStyle=gd?'#8c9448':lk?'#8b9a4c':'#6f8f3e';g.fill();fw(0);strip(lk?'#95a552':gd?'#98a552':'#86a548',lk?'#8a9b4b':gd?'#8a984a':'#79983f',5.5,.5,{x:0,z:-L/2})}
  if(!D.island||1){g.beginPath();g.roundRect?g.roundRect(-4.5,-5.5,9,11,1):g.rect(-4.5,-5.5,9,11);strip('#8cab4c','#82a245',1.2,0,{x:0,z:0});g.beginPath();g.rect(C.tx-4,-C.tf-4.5,8,9);strip('#8cab4c','#82a245',1.2,0,{x:C.tx,z:-C.tf})}
  for(const v of C.guls){g.save();g.filter='blur(5px)';for(const [q,c] of[[1,'#3b5525'],[.82,'#2a3f1b'],[.55,'#1c2c13']]){poly(v,q);g.fillStyle=c;g.fill()}g.restore()}
@@ -704,7 +715,7 @@ function breeze(dt){const n=noise(time*.17,3)*.7+noise(time*.55,8)*.3;gust+=(cla
 /* ───────── 遊戲狀態 ───────── */
 let store={best:{},easy:false};try{Object.assign(store,JSON.parse(localStorage.getItem('huandao9')||'{}'))}catch(e){}
 let V=null; // 對戰：{p:[兩位球友], t:輪到誰}
-const now=()=>V&&V.p[V.t],cpu=()=>!!(V&&V.p[V.t].ai),fem=()=>(V?V.p[V.t].who:store.who)=='f',RK=()=>(fem()?'roundF':'round')+(G.e==26?'C':G.e==17?G.a?'B':'X':''),SK=()=>fem()?'stanceF':'stance',BT=()=>{const k=fem()?'bestF':'best';return store[k]=store[k]||{}};
+const now=()=>V&&V.p[V.t],cpu=()=>!!(V&&V.p[V.t].ai),fem=()=>(V?V.p[V.t].who:store.who)=='f',RK=()=>(fem()?'roundF':'round')+(G.e==29?'D':G.e==26?'C':G.e==17?G.a?'B':'X':''),SK=()=>fem()?'stanceF':'stance',BT=()=>{const k=fem()?'bestF':'best';return store[k]=store[k]||{}};
 const okOn=()=>store.ok!=2; // 0 開（加一推）、1 開（不加）、2 關
 const save=()=>{try{localStorage.setItem('huandao9',JSON.stringify(store))}catch(e){}};
 const G={st:'menu',id:0,tour:false,a:0,e:8,sc:Array(H.length).fill(null),x:0,z:0,n:0,k:0,aim:0,sx:0,sy:0,lie:'tee',rg:10,b:null,cur:.12,pw:0,view:false,vt:0};
@@ -729,8 +740,8 @@ const gau0=()=>{let q=0;for(let i=0;i<6;i++)q+=Math.random();return(q-3)/.707};
 function think(){const gau=()=>gau0()*(now().who=='f'?1.35:1);const b0=G.aim;let p;if(G.k==PUT){let bs=1e9,ba=G.aim,bp=.5;const d=dPin();for(let i=-7;i<=7;i++)for(let j=0;j<7;j++){const a=b0+i*.022,q=clamp((d*C.gk*(.86+j*.11)+.25)/G.rg,.03,1);G.aim=a;const b=launch(q,0,1);let r2,k=0;while(k++<2400&&!(r2=step(b,1/60,0,0,1)));const e=r2=='in'?-1+Math.abs(j-3)*.05:dPin2(b.x,b.z);if(e<bs){bs=e;ba=a;bp=q}}G.aim=ba+gau()*.03;p=bp*(1+gau()*.17)}
  else{const s0=-Math.cos(b0),reach=parseFloat($('mFlag').style.left)/100,full=$('mFlag').hidden,D=full?CL[G.k].c*lieF(G.k)*AF:dPin(),X=full?G.x+Math.sin(b0)*D:C.pin.x,Z=full?G.z-Math.cos(b0)*D:C.pin.z;p=full?1:clamp((reach-IMP)/(1-IMP),.05,1);for(let i=0;i<5;i++){const b=launch(p,0,1);let k=0;while(k++<2500&&!b.b0&&!step(b,1/60,C.W[0],C.W[1],1));const q=b.b0||[b.x,b.z],w=Math.hypot(q[0]-G.x,q[1]-G.z)||1,aw=Math.atan2(X-G.x,-(Z-G.z)),ag=Math.atan2(q[0]-G.x,-(q[1]-G.z));G.aim+=(aw-ag)*.9;if(!full)p=clamp(p*(1+(Math.max(D-(D>40?5:2),1)/w-1)*.8),.05,1)}G.aim+=gau()*.06;p*=1+gau()*.12}
  V.tp=clamp(p,.04,1);V.te=clamp(gau()*.3,-1,1)}
-const teeS=()=>fem()?C.tf:0,len=()=>C.L-teeS();
-function meta(){const i=G.id,D=H[i];$('cMeta').innerHTML=`<span>${D.at}</span><span>標準桿 <b>${D.par}</b></span><span><b>${store.mode!='vs'?yd(len()):[...new Set([store.duel?.a||'m',store.duel?.b||'f'])].sort().reverse().map(w=>yd(C.L-(w=='f'?C.tf:0))).join('／')}</b> 碼</span>${store.mode=='vs'?'':`<span>最佳 <b>${BT()[i]||'尚未完成'}</b></span>`}`;}
+const teeS=()=>fem()?C.tf:0,len=()=>(C.arc||C.L)-teeS();
+function meta(){const i=G.id,D=H[i];$('cMeta').innerHTML=`<span>${D.at}</span><span>標準桿 <b>${D.par}</b></span><span><b>${store.mode!='vs'?yd(len()):[...new Set([store.duel?.a||'m',store.duel?.b||'f'])].sort().reverse().map(w=>yd((C.arc||C.L)-(w=='f'?C.tf:0))).join('／')}</b> 碼</span>${store.mode=='vs'?'':`<span>最佳 <b>${BT()[i]||'尚未完成'}</b></span>`}`;}
 function select(i){G.id=i;setNine(i/9|0);build(i);const D=H[i];$('cName').textContent=D.n;meta();$('cDesc').textContent=D.d;document.querySelectorAll('#map .pin').forEach((p,k)=>{p.classList.toggle('on',k==i);p.setAttribute('aria-pressed',k==i)});ballM.visible=shad.visible=gf.visible=ring.visible=line.visible=trail.visible=false;menuCam(0,1)}
 function menuCam(t,snap){const a=-.35+Math.sin(t*.09)*.28,p=C.pin,r=C.par==3?62:66;tp.set(p.x-Math.sin(a)*r,0,p.z+Math.cos(a)*r);tp.y=Math.max(p.y+17,hAt(tp.x,tp.z)+9);tl.set(p.x,p.y+3,p.z);if(snap){cp.copy(tp);cl.copy(tl)}}
 function toMenu(){V=null;foe.visible=false;dress();bag(0);$('pose').hidden=true;G.st='menu';document.body.className='menu';$('menu').hidden=$('card').hidden=false;$('hud').hidden=$('sheet').hidden=true;select(G.id)}
@@ -740,6 +751,9 @@ function ready(){ // 準備下一桿
 function caddie(){const d=dPin(),need=d+dyPin()*.9,mx=G.lie=='tee'&&C.par>3?0:1;
  G.aim=Math.atan2(C.pin.x-G.x,-(C.pin.z-G.z));if(G.lie=='green'){G.k=PUT;return}
  let k=mx;for(let i=mx;i<PUT;i++)if(CL[i].c*lieF(i)*AF>=need*.985)k=i;if(CL[k].c*lieF(k)*AF<need*.97){k=mx;for(let i=mx;i<PUT;i++)if(CL[i].c*lieF(i)*AF>CL[k].c*lieF(k)*AF)k=i;const s=-G.z+CL[k].c*lieF(k)*AF;G.aim=Math.atan2(cx(s)-G.x,s+G.z)}
+ if(C.arc&&-G.z<C.L-70){ // 大彎的洞：沿球道分段打，不直線穿越樹林
+  const s0=-G.z;let far=s0+90;for(let e=s0+90;e<=C.L;e+=5){let m=0;for(let q=s0+50;q<e;q+=8)m=Math.max(m,Math.abs(mix(G.x,cx(e),(q-s0)/(e-s0))-cx(q)));if(m>21)break;far=e}
+  if(far<C.L-6){const D=Math.hypot(cx(far)-G.x,far-s0);k=mx;while(k<PUT-1&&CL[k].c*lieF(k)*AF>D-4)k++;G.aim=Math.atan2(cx(far)-G.x,far-s0)}}
  if(C.tk&&G.lie=='tee'){k=fem()?C.tkf:C.tk;const s=-G.z+CL[k].c;G.aim=Math.atan2(cx(s)-G.x,s+G.z)}
  G.k=k}
 function nearGrass(){if(C.near){W.remove(C.near);C.near.geometry.dispose();C.near.material.dispose();trash.delete(C.near.geometry);trash.delete(C.near.material);C.near=null}
@@ -894,7 +908,7 @@ const VS=()=>store.duel=store.duel||{a:'m',b:'f',ai:false},isVs=()=>store.mode==
 const setV=()=>{const d=VS();V=isVs()?{t:0,p:[['a',0],['b',d.ai]].map(([k,ai])=>({who:d[k],ai:!!ai,x:0,z:0,n:0,in:false,mul:0,sc:Array(H.length).fill(null)}))}:null};
 function modeUI(){const v=isVs(),d=VS();$('mSolo').setAttribute('aria-pressed',!v);$('mVs').setAttribute('aria-pressed',v);$('who').hidden=v;$('duel').hidden=$('bFoe').hidden=!v;$('bFoe').textContent='對手：'+(d.ai?'電腦':'朋友');for(const [i,k,t]of[['dA','a','球友一'],['dB','b',d.ai?'電腦':'球友二']]){const b=$(i),f=d[k]=='f',m=b.querySelector('img');m.className=f?'pf':'pm';m.src=f?ASSET.ladyfront:ASSET.front;b.querySelector('b').textContent=t;b.querySelector('small').textContent=f?'女，紅 tee':'男，藍 tee';b.title='點一下換人';b.setAttribute('aria-label',`${t}，${f?'女，紅 tee':'男，藍 tee'}，點一下換人`)}meta()}
 $('mSolo').onclick=()=>{wake();store.mode='solo';save();modeUI()};$('mVs').onclick=()=>{wake();store.mode='vs';save();modeUI()};$('bFoe').onclick=()=>{VS().ai=!VS().ai;save();modeUI()};for(const [i,k]of[['dA','a'],['dB','b']])$(i).onclick=()=>{wake();const d=VS();d[k]=d[k]=='f'?'m':'f';save();modeUI()};
-const go=(a,e)=>{wake();setV();G.tour=true;G.a=a;G.e=e;G.sc.fill(null);startHole(a)};$('bTour').onclick=()=>go(nine*9,nine*9+8);$('b18').onclick=()=>go(0,17);$('bOne').onclick=()=>{wake();setV();G.tour=false;startHole(G.id)};
+const go=(a,e)=>{wake();setV();G.tour=true;G.a=a;G.e=e;G.sc.fill(null);startHole(a)};$('bTour').onclick=()=>go(nine*9,Math.min(nine*9+8,H.length-1));$('b18').onclick=()=>go(0,17);$('bOne').onclick=()=>{wake();setV();G.tour=false;startHole(G.id)};
 const mt=()=>{$('mute').textContent=VN[store.vol|0]};$('mute').onclick=()=>{store.vol=((store.vol|0)+1)%3;save();wake();mt()};mt();document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});$('menu').addEventListener('pointerdown',wake);
 $('sTod').innerHTML=TOD.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');$('sTod').value=store.tod||'';$('sTod').onchange=e=>{store.tod=e.target.value;save();select(G.id)};
 {const f=()=>$('tTemp').textContent=(store.temp??25)+'°C';$('sTemp').value=store.temp??25;$('sTemp').oninput=e=>{store.temp=+e.target.value;save();f()};f()}
@@ -908,7 +922,7 @@ const mode=()=>$('bMode').textContent='難度：'+(store.easy?'輕鬆':'標準')
  $('map').innerHTML=`<path class="isle" d="${d}"/>${mt}`+H.map((h,i)=>{const x=X(h.ll[0]),y=Y(h.ll[1]),[a,b,s]=h.lb;return`<g class="pin" role="button" tabindex="0" aria-label="${h.n}"><line class="lead" x1="${x}" y1="${y}" x2="${a}" y2="${b}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#e5402a" stroke="#fff"/><rect x="${s=='r'?a-16:a-70}" y="${b-20}" width="88" height="40" fill="transparent"/><circle class="disc" cx="${a}" cy="${b}" r="13"/><text class="no" x="${a}" y="${b+5.5}">${i+1}</text><text class="nm" x="${s=='r'?a+18:a-18}" y="${b+5}" text-anchor="${s=='r'?'start':'end'}">${h.nk}</text></g>`}).join('');
  document.querySelectorAll('#map .pin').forEach((p,i)=>{p.onclick=()=>select(i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();select(i)}}})}
 {const q=matchMedia('(max-width:760px)'),f=()=>{$('map').setAttribute('viewBox',q.matches?'28 -10 346 570':'0 0 440 560');$('map').setAttribute('preserveAspectRatio',q.matches?'xMidYMin':'xMidYMid')};q.onchange=f;f()}
-let nine=0;const setNine=(k,sel)=>{nine=k;for(let i=0;i<3;i++)$('n'+i).setAttribute('aria-pressed',i==k);$('bTour').textContent=['前','後','精選'][k]+(k==2&&innerWidth<=520?'開球':'九洞開球');document.querySelectorAll('#map .pin').forEach((p,i)=>p.classList.toggle('off',(i/9|0)!=k));if(sel)select(k*9)};$('n0').onclick=()=>setNine(0,1);$('n1').onclick=()=>setNine(1,1);$('n2').onclick=()=>setNine(2,1);
+let nine=0;const setNine=(k,sel)=>{nine=k;for(let i=0;i<4;i++)$('n'+i).setAttribute('aria-pressed',i==k);$('bTour').textContent=['前','後','精選','統帥'][k]+(k>1&&innerWidth<=520?'開球':k==3?'三洞開球':'九洞開球');document.querySelectorAll('#map .pin').forEach((p,i)=>p.classList.toggle('off',(i/9|0)!=k));if(sel)select(k*9)};$('n0').onclick=()=>setNine(0,1);$('n1').onclick=()=>setNine(1,1);$('n2').onclick=()=>setNine(2,1);$('n3').onclick=()=>setNine(3,1);
 /* 啟動與更新保留進度 */
 function dress(){CL=fem()?CLF:CLM;for(const o of[man,manS])o.material.uniforms.map.value=fem()?TX.lady:TX.man;$('hero').src=fem()?ASSET.ladyfront:ASSET.front;$('whoM').setAttribute('aria-pressed',!fem());$('whoF').setAttribute('aria-pressed',fem())}
 for(const [i,w]of[['whoM','m'],['whoF','f']])$(i).onclick=()=>{wake();if(store.who==w||w=='m'&&!fem())return;store.who=w;save();dress();meta()};
