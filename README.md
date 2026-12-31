@@ -4,6 +4,14 @@
 
 **線上玩：<https://hh81776.github.io/huandao-golf/>**
 
+**English version（英文版）: <https://hh81776.github.io/huandao-golf/en/>**
+
+**한국어 버전（韓文版）: <https://hh81776.github.io/huandao-golf/ko/>**
+
+**Versi Bahasa Melayu（馬來文版）: <https://hh81776.github.io/huandao-golf/ms/>**
+
+**Nederlandse versie（荷蘭文版）: <https://hh81776.github.io/huandao-golf/nl/>**
+
 **เล่นเวอร์ชันภาษาไทย（泰文版）: <https://hh81776.github.io/huandao-golf/th/>**
 
 **日本語版（日文版）: <https://hh81776.github.io/huandao-golf/ja/>**
@@ -41,6 +49,10 @@
 | `ja/index.html` | 日文版（圖片與中文版共用） |
 | `id/index.html` | 印尼文版（圖片與中文版共用） |
 | `vi/index.html` | 越南文版（圖片與中文版共用） |
+| `en/index.html` | 英文版（圖片與中文版共用） |
+| `ko/index.html` | 韓文版（圖片與中文版共用） |
+| `ms/index.html` | 馬來文版（圖片與中文版共用） |
+| `nl/index.html` | 荷蘭文版（圖片與中文版共用） |
 | `assets.js` | 人物、樹木、草地等圖片 |
 
 使用 three.js 0.147 和 Google Fonts，皆由網路載入。

@@ -87,7 +87,7 @@ img.pm{width:190px;left:-52px;top:-20px}img.pf{width:96px;left:-23px;top:-3px}
  <div id="duel" hidden><button id="dA"><span><img alt=""></span><b></b><small></small></button><i>對</i><button id="dB"><span><img alt=""></span><b></b><small></small></button></div>
  <div id="who" role="group" aria-label="選擇球友"><button id="whoM"><span><img id="pM" class="pm" alt=""></span><b>男球友</b><small>藍 tee</small></button><button id="whoF"><span><img id="pF" class="pf" alt=""></span><b>女球友</b><small>紅 tee</small></button></div>
  <div id="sky"><label for="sTod">天色<select id="sTod"></select></label><label for="sTemp"><span>溫度 <b id="tTemp"></b></span><input type="range" id="sTemp" min="5" max="38" step="1"></label></div>
- <div class="btns"><button class="go" id="bTour">前九洞開球</button><button class="go" id="b18">十八洞開球</button><button id="bOne">只打這洞</button><button id="bMode"></button><button id="bOk" title="OK 圈：球停進紅圈就結束這洞"></button><button id="bStp" title="果嶺速度 Stimp，數字越大越快"></button><button id="bFoe" hidden></button><select class="lang" aria-label="Language" autocomplete="off" data-c="0" onchange="const v=this.value;this.selectedIndex=+this.dataset.c;location.href=v"><option value="./" lang="zh-Hant" selected>中文</option><option value="./ja/" lang="ja">日本語</option><option value="./th/" lang="th">ภาษาไทย</option><option value="./id/" lang="id">Bahasa Indonesia</option><option value="./vi/" lang="vi">Tiếng Việt</option></select></div>
+ <div class="btns"><button class="go" id="bTour">前九洞開球</button><button class="go" id="b18">十八洞開球</button><button id="bOne">只打這洞</button><button id="bMode"></button><button id="bOk" title="OK 圈：球停進紅圈就結束這洞"></button><button id="bStp" title="果嶺速度 Stimp，數字越大越快"></button><button id="bFoe" hidden></button><select class="lang" aria-label="Language" autocomplete="off" data-c="0" onchange="const v=this.value;this.selectedIndex=+this.dataset.c;location.href=v"><option value="./" lang="zh-Hant" selected>中文</option><option value="./en/" lang="en">English</option><option value="./ja/" lang="ja">日本語</option><option value="./ko/" lang="ko">한국어</option><option value="./th/" lang="th">ภาษาไทย</option><option value="./id/" lang="id">Bahasa Indonesia</option><option value="./ms/" lang="ms">Bahasa Melayu</option><option value="./vi/" lang="vi">Tiếng Việt</option><option value="./nl/" lang="nl">Nederlands</option></select></div>
 </section>
 
 <style>
@@ -245,7 +245,7 @@ input[type=range]:focus-visible{outline:3px solid var(--sun);border-radius:8px}
 <div id="load">球場載入中…</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="assets.js?v=28"></script>
+<script src="assets.js?v=29"></script>
 <script>
 {
 const $=i=>document.getElementById(i), T=THREE, YD=1.09361, PI=Math.PI;
@@ -698,7 +698,7 @@ const GCF=[[0.029,0.864,97.7,0.765],[-0.005,0.856,106.2,0.781],[-0.04,0.853,115.
 let gA=0,gQ=[],gQn=0;const cv=[...Array(8)].map(()=>new T.Vector3);
 // q：-25 上桿頂點、0 觸球、16 收桿完成
 const clubAt=(q,h,t)=>{const f=q<=0?-q:q<1?null:25+q,g=f===null?[gcT()[0],gcT()[26],q]:[gcT()[Math.floor(f)],gcT()[Math.min(41,Math.ceil(f))],f-Math.floor(f)],v=[0,1,2,3].map(i=>mix(g[0][i],g[1][i],g[2])),a=v[2]*PI/180,lk=G.k<1?1:G.k<4?.95:G.k<9?.86:.8,l=v[3]*mix(1,lk,sm(4,12,Math.abs(q))),dn=(1-sm(0,6,Math.abs(q)))*.13,x=gm.position,s=Math.sin(G.aim),c=-Math.cos(G.aim);h.set(x.x+s*v[0],x.y+v[1],x.z+c*v[0]);const X=v[0]+Math.cos(a)*l,Y=v[1]-Math.sin(a)*l-dn;t.set(x.x+s*X,x.y+Y,x.z+c*X)};
-function golfer(){const on=man.vis&&male();gm.visible=gmS.visible=on;club.visible=false;man.visible=manS.visible=false;if(!on)return;
+function golfer(){if(G.hold&&(G.st!='aim'||cp.distanceTo(tp)<1.2))G.hold=0;const on=man.vis&&!G.hold&&G.st!='rest';gm.visible=gmS.visible=on;club.visible=false;man.visible=manS.visible=false;if(!on)return;
  const F=face(),pt=G.k==PUT,GH_=fem()?pt?GHF:GHA:GH,GO_=GH_[0]+90/GP.px,s=Math.sin(G.aim),c=-Math.cos(G.aim),R0=[-c,s],sb=.06+(pt?0:setupOf(G.k)[0]-.3)*.16,fin=!pt&&!F&&(G.st=='fly'||G.st=='rest'),big=fin&&(G.fe||1)>.62;let hx=pt?-GH_[0]:[.84,.78,.70,.68,.62,.60,.58,.55,.52,.5,.48,.47,.46,.45,.44,.44][G.k]||.5,f;
  for(const o of[gm,gmS]){if(F){o.position.set(G.x-s*sb-R0[0]*.55,0,G.z-c*sb-R0[1]*.55);o.position.y=hAt(o.position.x,o.position.z)-.085;o.rotation.y=-G.aim+PI/2}else{const d=big?.92:hx+GO_;o.position.set(G.x-s*(sb+(big?.1:0))-R0[0]*d,0,G.z-c*(sb+(big?.1:0))-R0[1]*d);o.position.y=mix(hAt(G.x,G.z),hAt(G.x-R0[0]*.8,G.z-R0[1]*.8),.6);o.rotation.y=-G.aim}}
  const h=cv[0],t=cv[1];let q=0;
@@ -825,7 +825,7 @@ function menuCam(t,snap){const a=-.35+Math.sin(t*.09)*.28,p=C.pin,r=C.par==3?62:
 function toMenu(){V=null;foe.visible=false;dress();bag(0);$('pose').hidden=true;G.st='menu';document.body.className='menu';$('menu').hidden=$('card').hidden=false;$('hud').hidden=$('sheet').hidden=true;select(G.id)}
 function startHole(i){G.last=null;G.mul=0;$('pose').hidden=true;G.id=i;build(i);document.body.className=V?'vs':'';if(V){const [a,b]=V.p;let f=0;for(let h=i-1;h>=G.a&&G.tour;h--)if(a.sc[h]!=b.sc[h]){f=a.sc[h]<b.sc[h]?0:1;break}if(a.who!=b.who)f=a.who=='m'?0:1;for(const p of V.p){p.x=p.who=='f'?C.tx:0;p.z=p.who=='f'?-C.tf:0;p.n=0;p.in=false;p.mul=0}V.t=f;dress();ballMat.color.set(f?'#ffd84a':'#ffffff')}else ballMat.color.set('#ffffff');foe.visible=false;aiT=0;$('menu').hidden=$('card').hidden=$('sheet').hidden=true;$('hud').hidden=false;G.n=0;G.x=fem()?C.tx:0;G.z=-teeS();G.lie='tee';G.st='intro';G.vt=0;$('deck').hidden=true;$('pin').hidden=true;ring.visible=line.visible=trail.visible=gf.visible=false;ballM.visible=shad.visible=true;const D=C;$('iName').textContent=D.n;info();$('wV').textContent=C.wv.toFixed(1);$('aT').textContent=C.temp+'°C';$('aH').textContent=C.hum+'%';say(D.nk,D.tip,reduce?2:4.6);drawBall();drawMini();hud();if(reduce)ready()}
 function ready(){ // 準備下一桿
- G.st='aim';G.view=false;$('view').textContent='看落點';$('deck').hidden=false;G.lie=G.n?surf(G.x,G.z):'tee';G.sx=G.sy=0;$('sBall').disabled=$('sGrip').disabled=$('sSpd').disabled=false;G.cur=IMP;G.pw=0;caddie();gf.visible=true;trail.visible=false;nearGrass();place();hud();if(!seen){seen=1;say(store.easy?'按兩次揮桿':'按三次揮桿',store.easy?'開始、定力道。左右拖曳畫面瞄準':'開始、定力道、游標回到白區時擊球。左右拖曳畫面瞄準',6)}}
+ G.st='aim';G.hold=G.n;G.view=false;$('view').textContent='看落點';$('deck').hidden=false;G.lie=G.n?surf(G.x,G.z):'tee';G.sx=G.sy=0;$('sBall').disabled=$('sGrip').disabled=$('sSpd').disabled=false;G.cur=IMP;G.pw=0;caddie();gf.visible=true;trail.visible=false;nearGrass();place();hud();if(!seen){seen=1;say(store.easy?'按兩次揮桿':'按三次揮桿',store.easy?'開始、定力道。左右拖曳畫面瞄準':'開始、定力道、游標回到白區時擊球。左右拖曳畫面瞄準',6)}}
 function caddie(){const d=dPin(),need=d+dyPin()*.9,mx=G.lie=='tee'&&C.par>3?0:1;
  G.aim=Math.atan2(C.pin.x-G.x,-(C.pin.z-G.z));if(G.lie=='green'){G.k=PUT;return}
  let k=mx;for(let i=mx;i<PUT;i++)if(CL[i].c*lieF(i)*AF>=need*.985)k=i;if(CL[k].c*lieF(k)*AF<need*.97){k=mx;for(let i=mx;i<PUT;i++)if(CL[i].c*lieF(i)*AF>CL[k].c*lieF(k)*AF)k=i;const s=-G.z+CL[k].c*lieF(k)*AF;G.aim=Math.atan2(cx(s)-G.x,s+G.z)}
